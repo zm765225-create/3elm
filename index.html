@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ليلة الامتحان | علم نفس النمو - تربية نوعية عين شمس</title>
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0b0f19;
+      --bg-card: #111827;
+      --bg-card-2: #161f33;
+      --bg-hover: #1e293b;
+      --border: #24324b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --base-font: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: var(--base-font); scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #111d36 0%, var(--bg-main) 45%);
+      color: var(--text-main);
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    .app-shell { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 285px;
+      background: rgba(17, 24, 39, 0.96);
+      border-left: 1px solid var(--border);
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease;
+      backdrop-filter: blur(12px);
+    }
+
+    .sidebar-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: #0b0f19;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+    }
+
+    .brand-text h1 { font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+    .brand-text p { font-size: 0.78rem; color: var(--text-muted); }
+
+    .nav-list {
+      padding: 14px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-section-title {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 10px 10px 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: right;
+    }
+
+    .nav-btn:hover { background: var(--bg-hover); border-color: var(--border); }
+    .nav-btn.active {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+    }
+
+    .nav-badge {
+      margin-right: auto;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--bg-hover);
+      color: var(--text-muted);
+    }
+    .nav-btn.active .nav-badge { background: rgba(56, 189, 248, 0.2); color: var(--accent); }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Main Content */
+    .main-area {
+      flex: 1;
+      margin-right: 285px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .search-box { flex: 1; min-width: 190px; position: relative; }
+    .search-box input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 38px 9px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-icon {
+      position: absolute; right: 12px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted); pointer-events: none;
+    }
+
+    .font-controls { display: flex; align-items: center; gap: 6px; }
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .content-container {
+      padding: 24px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .tab-pane { display: none; animation: fadeIn 0.28s ease; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero & Cards */
+    .hero-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(17, 24, 39, 0.95) 55%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card h2 { font-size: 1.7rem; font-weight: 900; margin-bottom: 8px; color: #fff; }
+    .hero-card p { color: #cbd5e1; font-size: 1rem; max-width: 820px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+
+    .btn {
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #0284c7); color: #0b0f19; }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-danger { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.25); }
+    .btn-outline { background: var(--bg-card); border-color: var(--border); color: var(--text-main); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-success { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.45); color: #86efac; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .stat-label { color: var(--text-muted); font-size: 0.85rem; font-weight: 600; }
+    .stat-value { font-size: 1.65rem; font-weight: 900; color: var(--accent); }
+    .stat-card.green .stat-value { color: var(--green); }
+    .stat-card.amber .stat-value { color: var(--amber); }
+    .stat-card.red .stat-value { color: var(--red); }
+
+    .progress-bar { width: 100%; height: 8px; background: var(--bg-hover); border-radius: 99px; overflow: hidden; margin-top: 4px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 99px; transition: width 0.4s ease; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .mm-node {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 15px;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .mm-node:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .mm-node h4 { font-size: 1rem; font-weight: 800; margin-bottom: 6px; color: #fff; }
+    .mm-node p { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* Chapters */
+    .chapter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pill-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 15px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pill-btn:hover { color: var(--text-main); border-color: var(--accent); }
+    .pill-btn.active { background: var(--accent); color: #0b0f19; border-color: var(--accent); }
+
+    .chapter-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #162038, #111827);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .chapter-header-bar h2 { font-size: 1.32rem; font-weight: 900; color: #fff; }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .info-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+    }
+    .info-box h4 { color: var(--accent); font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+    .info-box ul, .card ul { padding-right: 20px; margin-top: 6px; }
+    .info-box li, .card li { margin-bottom: 5px; color: #e2e8f0; font-size: 0.94rem; }
+
+    .callout { border-radius: 14px; padding: 14px 16px; margin: 12px 0; font-size: 0.93rem; border: 1px solid transparent; }
+    .callout.amber { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.4); color: #fde68a; }
+    .callout.accent { background: var(--accent-soft); border-color: rgba(56, 189, 248, 0.4); color: #bae6fd; }
+    .callout.green { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.4); color: #bbf7d0; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; min-width: 580px; background: var(--bg-card-2); }
+    th, td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    th { background: #0f172a; color: var(--accent); font-weight: 800; }
+    tr:last-child td { border-bottom: none; }
+
+    .tag { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; margin-left: 4px; }
+    .tag-blue { background: var(--accent-soft); color: var(--accent); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); }
+    .tag-green { background: var(--green-soft); color: var(--green); }
+    .tag-purple { background: var(--purple-soft); color: var(--purple); }
+    .tag-red { background: var(--red-soft); color: var(--red); }
+
+    /* Flashcards */
+    .flashcard-stage { perspective: 1000px; max-width: 680px; margin: 20px auto; }
+    .flashcard {
+      width: 100%; min-height: 260px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+      cursor: pointer;
+    }
+    .flashcard.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden;
+      background: linear-gradient(145deg, #162238, #111827);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      border-color: var(--accent);
+      background: linear-gradient(145deg, #0f2438, #111827);
+    }
+    .fc-label { font-size: 0.8rem; color: var(--accent); font-weight: 800; margin-bottom: 12px; }
+    .fc-text { font-size: 1.22rem; font-weight: 800; color: #fff; line-height: 1.6; }
+    .fc-hint { margin-top: 16px; font-size: 0.82rem; color: var(--text-muted); }
+    .fc-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    /* Numbers Bank */
+    .numbers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .num-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--amber);
+      border-radius: 14px;
+      padding: 15px;
+    }
+    .num-card .num-val { font-size: 1.32rem; font-weight: 900; color: var(--amber); margin-bottom: 4px; }
+    .num-card .num-desc { font-size: 0.88rem; color: #e2e8f0; }
+
+    /* Quiz UI */
+    .quiz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .quiz-selector-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .quiz-selector-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .quiz-selector-card h4 { color: #fff; font-size: 1.02rem; font-weight: 800; }
+    .quiz-selector-card p { color: var(--text-muted); font-size: 0.84rem; }
+
+    .quiz-runner { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+    .quiz-topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+    }
+    .timer-pill {
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--amber);
+      padding: 5px 14px; border-radius: 99px;
+      font-weight: 800; font-size: 0.92rem;
+    }
+    .question-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .q-title { font-size: 1.06rem; font-weight: 800; color: #fff; margin-bottom: 14px; line-height: 1.65; }
+    .options-list { display: flex; flex-direction: column; gap: 9px; }
+    .opt-btn {
+      width: 100%; text-align: right;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 12px 15px; border-radius: 12px;
+      font-family: inherit; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: all 0.18s;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+    .opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #bbf7d0; }
+    .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #fecaca; }
+
+    .explanation-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(56, 189, 248, 0.09);
+      border-right: 3px solid var(--accent);
+      font-size: 0.9rem; color: #e2e8f0;
+    }
+
+    mark.hl { background: var(--amber); color: #0b0f19; padding: 0 4px; border-radius: 4px; font-weight: 800; }
+
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 45; }
+
+    @media (max-width: 920px) {
+      .sidebar { transform: translateX(100%); }
+      .sidebar.open { transform: translateX(0); }
+      .overlay.open { display: block; }
+      .main-area { margin-right: 0; }
+      .menu-toggle { display: inline-flex; }
+      .content-container { padding: 16px; }
+      .hero-card { padding: 20px; }
+      .hero-card h2 { font-size: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
+
+<div class="app-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-icon">ن</div>
+      <div class="brand-text">
+        <h1>علم نفس النمو</h1>
+        <p>الفرقة 2 • تربية نوعية عين شمس</p>
+      </div>
+    </div>
+
+    <nav class="nav-list">
+      <div class="nav-section-title">التنقل الرئيسي</div>
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠 الرئيسية وخطة الليلة</button>
+      <button class="nav-btn" data-tab="chapters" onclick="switchTab('chapters')">
+        📚 الشرح الشامل <span class="nav-badge">7 فصول</span>
+      </button>
+      <button class="nav-btn" data-tab="cheatsheet" onclick="switchTab('cheatsheet')">🧠 طريقة عبقرية للمذاكرة</button>
+      <button class="nav-btn" data-tab="quizzes" onclick="switchTab('quizzes')">
+        📝 الامتحانات الموضوعية <span class="nav-badge" id="sidebarMistakeBadge">0 خطأ</span>
+      </button>
+
+      <div class="nav-section-title">جميع الفصول المقررة (كاملة)</div>
+      <button class="nav-btn" onclick="openChapter(1)">1️⃣ النشأة والنظريات والغدد</button>
+      <button class="nav-btn" onclick="openChapter(2)">2️⃣ مناهج البحث والبيئة</button>
+      <button class="nav-btn" onclick="openChapter(3)">3️⃣ المرحلة الجنينية</button>
+      <button class="nav-btn" onclick="openChapter(4)">4️⃣ المهد والرضاعة (0-2)</button>
+      <button class="nav-btn" onclick="openChapter(5)">5️⃣ الطفولة المبكرة (2-6)</button>
+      <button class="nav-btn" onclick="openChapter(6)">6️⃣ الطفولة الوسطى والمتأخرة</button>
+      <button class="nav-btn" onclick="openChapter(7)">7️⃣ المراهقة ومشكلاتها</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      المنهج كامل • أسئلة موضوعية 100%<br/>
+      تقدمك بيتحفظ تلقائياً على جهازك
+    </div>
+  </aside>
+
+  <!-- Main Area -->
+  <div class="main-area">
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar(true)">☰</button>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="ابحث عن عالم، رقم، نظرية، أو غدة في ثانية..." oninput="handleSearch(this.value)" />
+      </div>
+      <div class="font-controls">
+        <button class="icon-btn" title="تصغير الخط" onclick="changeFont(-1)">A-</button>
+        <button class="icon-btn" title="تكبير الخط" onclick="changeFont(1)">A+</button>
+      </div>
+    </header>
+
+    <main class="content-container">
+      <!-- Search Banner -->
+      <div id="searchBanner" class="card" style="display:none; border-color: var(--amber);">
+        <div class="card-title">
+          <span>🔎 نتائج البحث السريع</span>
+          <button class="icon-btn" onclick="clearSearch()">إغلاق البحث ✕</button>
+        </div>
+        <div id="searchResultsBody"></div>
+      </div>
+
+      <!-- TAB 1: HOME -->
+      <section class="tab-pane active" id="tab-home">
+        <div class="hero-card">
+          <h2>ليلة الامتحان في جيبك — علم نفس النمو 🧠</h2>
+          <p>
+            المنهج كله بالكامل الـ <strong>7 فصول الأساسية</strong> (مفيش حاجة ملغية)، وتدريب <strong>100% أسئلة موضوعية</strong> (اختيار من متعدد وصح وغلط) مع شرح بالعامية المصرية الهادية.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="startExamMode('comprehensive', 1)">🚀 ابدأ الامتحان الشامل فوراً (30 سؤال)</button>
+            <button class="btn btn-danger" onclick="startMistakesReview()">🔄 راجع غلطاتي (<span id="homeMistakeCount">0</span>)</button>
+            <button class="btn btn-outline" onclick="switchTab('cheatsheet')">⚡ الأرقام والفخاخ السريعة</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">الفصول اللي ذاكرتها</span>
+            <span class="stat-value" id="statChapters">0 / 7</span>
+            <div class="progress-bar"><div class="progress-fill" id="barChapters" style="width:0%"></div></div>
+          </div>
+          <div class="stat-card green">
+            <span class="stat-label">الأسئلة اللي حليتها صح</span>
+            <span class="stat-value" id="statCorrect">0</span>
+            <span style="font-size:0.8rem;color:var(--text-muted)">من إجمالي محاولاتك المحفوظة</span>
+          </div>
+          <div class="stat-card amber">
+            <span class="stat-label">نسبة دقتك في الحل</span>
+            <span class="stat-value" id="statAccuracy">0%</span>
+            <div class="progress-bar"><div class="progress-fill" id="barAccuracy" style="width:0%"></div></div>
+          </div>
+          <div class="stat-card red">
+            <span class="stat-label">أسئلة محتاجة مراجعة</span>
+            <span class="stat-value" id="statMistakes">0</span>
+            <span style="font-size:0.8rem;color:var(--text-muted)">صفرهم قبل ما تنام!</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🗺️ خريطة ذهنية لجميع الفصول السبعة المقررة</div>
+          <div class="mindmap-grid">
+            <div class="mm-node" onclick="openChapter(1)">
+              <h4>الفصل 1: النشأة والنظريات والغدد</h4>
+              <p>الحضارات والعلماء، التقسيم العربي (9 مراحل)، مبادئ النمو الـ 9، بياجيه، فرويد، والغدد الصماء.</p>
+            </div>
+            <div class="mm-node" style="border-right-color: var(--purple)" onclick="openChapter(2)">
+              <h4>الفصل 2: مناهج البحث والبيئة</h4>
+              <p>الوصفي (حالة/سمة)، الملاحظة الـ 3، الطولية × المستعرضة، التجريبي، الكلينيكي، والوسائط التربوية الـ 5.</p>
+            </div>
+            <div class="mm-node" style="border-right-color: var(--amber)" onclick="openChapter(3)">
+              <h4>الفصل 3: المرحلة الجنينية</h4>
+              <p>الزيجوت، الخلوي (الطبقات الـ 3)، الميتوسي، التطور شهر بشهر، والعوامل الـ 14 (تسمم، حصبة، Rh).</p>
+            </div>
+            <div class="mm-node" style="border-right-color: var(--green)" onclick="openChapter(4)">
+              <h4>الفصل 4: المهد والرضاعة (0-2)</h4>
+              <p>الأسنان والنبض والتنفس والنوم، الحواس الـ 5، بياجيه الحس حركية (6 مراحل)، اللغة، الفطام، وضبط الإخراج.</p>
+            </div>
+            <div class="mm-node" style="border-right-color: #ec4899" onclick="openChapter(5)">
+              <h4>الفصل 5: الطفولة المبكرة (2-6)</h4>
+              <p>الفترة الحساسة (مونتسوري)، 90% وزن المخ، اللغة (حامد زهران)، القضيبية، والحاجات الأساسية.</p>
+            </div>
+            <div class="mm-node" style="border-right-color: #14b8a6" onclick="openChapter(6)">
+              <h4>الفصل 6: الطفولة الوسطى والمتأخرة (6-12)</h4>
+              <p>النمو الجسمي والمعرفي المتزن، 2500 كلمة، ومشكلات الطفولة (النوم، التغذية، الإخراج، النطق).</p>
+            </div>
+            <div class="mm-node" style="border-right-color: #f97316" onclick="openChapter(7)">
+              <h4>الفصل 7: المراهقة ومشكلاتها (12-21)</h4>
+              <p>البلوغ، المراهقة (مبكرة/وسطى/متأخرة)، جماعة الرفاق، الاكتئاب، إدمان الهاتف، والتعلق والعزلة.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CHAPTERS -->
+      <section class="tab-pane" id="tab-chapters">
+        <div class="chapter-pills" id="chapterPills"></div>
+        <div id="chapterContent"></div>
+      </section>
+
+      <!-- TAB 3: CHEAT SHEET -->
+      <section class="tab-pane" id="tab-cheatsheet">
+        <div class="chapter-pills">
+          <button class="pill-btn active" id="cs-btn-flash" onclick="switchCheatSub('flash')">🗂️ بطاقات الاسترجاع الذكية</button>
+          <button class="pill-btn" id="cs-btn-nums" onclick="switchCheatSub('nums')">🔢 بنك الأرقام والنسب</button>
+          <button class="pill-btn" id="cs-btn-comp" onclick="switchCheatSub('comp')">📊 جداول المقارنات الذكية</button>
+          <button class="pill-btn" id="cs-btn-traps" onclick="switchCheatSub('traps')">⚠️ فخاخ الامتحان وتكات الاختيارات</button>
+        </div>
+
+        <div id="cs-flash" class="card">
+          <div class="card-title">
+            <span>🗂️ بطاقات استرجاع ذكية (اضغط على البطاقة عشان تقلبها)</span>
+            <select id="fcFilter" class="icon-btn" onchange="filterFlashcards(this.value)">
+              <option value="all">كل الفصول (1 - 7)</option>
+              <option value="1">الفصل الأول</option>
+              <option value="2">الفصل الثاني</option>
+              <option value="3">الفصل الثالث</option>
+              <option value="4">الفصل الرابع</option>
+              <option value="5">الفصل الخامس</option>
+              <option value="6">الفصل السادس</option>
+              <option value="7">الفصل السابع</option>
+            </select>
+          </div>
+          <div style="text-align:center;color:var(--text-muted);font-size:0.9rem;">
+            البطاقة <strong id="fcIndex">1</strong> من <strong id="fcTotal">1</strong> • محفوظ: <strong id="fcMasteredCount" style="color:var(--green)">0</strong>
+          </div>
+          <div class="flashcard-stage">
+            <div class="flashcard" id="flashcardEl" onclick="flipFlashcard()">
+              <div class="fc-face fc-front">
+                <div class="fc-label" id="fcFrontCat">الفصل</div>
+                <div class="fc-text" id="fcFrontText">سؤال</div>
+                <div class="fc-hint">👆 اضغط هنا عشان تشوف الإجابة</div>
+              </div>
+              <div class="fc-face fc-back">
+                <div class="fc-label">الإجابة</div>
+                <div class="fc-text" id="fcBackText" style="font-size:1.05rem;">إجابة</div>
+                <div class="fc-hint">اضغط تاني للرجوع للسؤال</div>
+              </div>
+            </div>
+          </div>
+          <div class="fc-controls">
+            <button class="btn btn-outline" onclick="prevCard()">➡️ السابقة</button>
+            <button class="btn btn-success" onclick="markCard(true)">✅ حفظتها</button>
+            <button class="btn btn-danger" onclick="markCard(false)">⏳ لسه شوية</button>
+            <button class="btn btn-outline" onclick="nextCard()">التالية ⬅️</button>
+          </div>
+        </div>
+
+        <div id="cs-nums" class="card" style="display:none;">
+          <div class="card-title">🔢 بنك الأرقام والنسب اللي بتيجي في الامتحان</div>
+          <div class="numbers-grid" id="numbersGrid"></div>
+        </div>
+
+        <div id="cs-comp" class="card" style="display:none;">
+          <div class="card-title">📊 جداول المقارنات الذكية (مراجعة ليلة الامتحان)</div>
+          <h4 style="color:var(--amber);margin:14px 0 6px;">1) بياجيه × فرويد بالأعمار</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>العمر</th><th>بياجيه (معرفي)</th><th>فرويد (نفسي جنسي)</th></tr></thead>
+              <tbody>
+                <tr><td>0 - 2 سنة</td><td>الحس حركية (انعكاسي)</td><td>الفمية (الرضاعة)</td></tr>
+                <tr><td>2 - 3 سنوات</td><td>ما قبل العمليات (بدايتها)</td><td>الشرجية / الاستية (الإخراج)</td></tr>
+                <tr><td>3 - 6 سنوات</td><td>ما قبل العمليات (تمركز حول الذات)</td><td>الأوديبية / القضيبية (أوديب/إلكترا)</td></tr>
+                <tr><td>6 - 12 سنة</td><td>العمليات العيانية المحسوسة (7-11)</td><td>الكمون (خمود جنسي)</td></tr>
+                <tr><td>12 - 15 سنة</td><td>العمليات الشكلية / المجردة (بدايتها)</td><td>الجنسية المثلية</td></tr>
+                <tr><td>15 فأكثر</td><td>اكتمال المجردة (15-20)</td><td>الجنسية الغيرية</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 style="color:var(--amber);margin:18px 0 6px;">2) الدراسات الطولية × المستعرضة</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>وجه المقارنة</th><th>الطولية</th><th>المستعرضة</th></tr></thead>
+              <tbody>
+                <tr><td>حجم العينة</td><td>صغيرة (1-5 أفراد)</td><td>كبيرة (مئات الأشخاص)</td></tr>
+                <tr><td>الزمن والتكلفة</td><td>طويل جداً ومكلفة</td><td>قصير وأقل تكلفة</td></tr>
+                <tr><td>الدقة</td><td>دقيقة جداً</td><td>أقل دقة (مقارنة جماعات مختلفة)</td></tr>
+                <tr><td>أبرز العيوب</td><td>سقوط العينة وصعوبة التعميم</td><td>أخطاء اختيار العينة</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 style="color:var(--amber);margin:18px 0 6px;">3) أنواع الملاحظة الـ 3</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>النوع</th><th>الفكرة</th><th>الحكم العلمي</th></tr></thead>
+              <tbody>
+                <tr><td>المنظمة الخارجية</td><td>مشاهدة مباشرة للأفراد بأسلوب منظم</td><td>علمية وموضوعية</td></tr>
+                <tr><td>المنظمة الداخلية</td><td>تأمل باطني (الإنسان يلاحظ نفسه)</td><td>غير موضوعية ونادراً ما تُستخدم</td></tr>
+                <tr><td>العرضية / العفوية</td><td>ملاحظة الأمهات لأطفالهن</td><td>ليست علمية لأنها ذاتية</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 style="color:var(--amber);margin:18px 0 6px;">4) الحواس الـ 5 عند الرضيع</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>الحاسة</th><th>أهم معلومة في الامتحان</th></tr></thead>
+              <tbody>
+                <tr><td>التذوق</td><td>أكثر الحواس اكتمالاً عند الميلاد</td></tr>
+                <tr><td>الشم</td><td>أقوى الحواس عند الميلاد</td></tr>
+                <tr><td>السمع</td><td>أقل الحواس اكتمالاً (يميز النغمات المنخفضة نهاية الرابع)</td></tr>
+                <tr><td>النظر</td><td>يتتبع بعد 10 أسابيع، نهاية العامين طول نظر</td></tr>
+                <tr><td>اللمس</td><td>استجابة الألم ضعيفة بالأيام الأولى</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="cs-traps" class="card" style="display:none;">
+          <div class="card-title">⚠️ فخاخ الامتحان وتكات الاختيار من متعدد وصح وغلط</div>
+          <div class="sub-grid">
+            <div class="info-box"><h4>🎯 التذوق × الشم × السمع</h4><p><strong>التذوق:</strong> أكثر الحواس اكتمالاً.<br/><strong>الشم:</strong> أقوى الحواس.<br/><strong>السمع:</strong> أقل الحواس اكتمالاً.</p></div>
+            <div class="info-box"><h4>🎯 المثغور × المثغر (عند العرب)</h4><p><strong>المثغور:</strong> تسقط فيه الأسنان اللبنية.<br/><strong>المثغر:</strong> تظهر فيه الأسنان الدائمة.</p></div>
+            <div class="info-box"><h4>🎯 حالة (State) × سمة (Trait)</h4><p><strong>الحالة:</strong> مؤقتة زي الغضب والخوف.<br/><strong>السمة:</strong> ثابتة نسبياً زي الانطوائية والتسلطية.</p></div>
+            <div class="info-box"><h4>🎯 الدرقية قبل البلوغ × بعد البلوغ</h4><p>نقص قبل البلوغ = توقف طول + ضعف عقلي.<br/>نقص بعد البلوغ = <strong>مكسيديما</strong>.<br/>زيادة بعد البلوغ = <strong>جريفز</strong> وجحوظ العينين.</p></div>
+            <div class="info-box"><h4>🎯 النخامية قبل البلوغ × بعد البلوغ</h4><p>نقص قبل البلوغ = قزامة (~50 سم).<br/>زيادة قبل البلوغ = عملقة.<br/>زيادة بعد البلوغ = تضخم الأطراف والفك.</p></div>
+            <div class="info-box"><h4>🎯 أبسط أهداف علم نفس النمو</h4><p><strong>الوصف</strong> هو أبسط الأهداف وأكثرها أساسية (يجيب على: ماذا وكيف).<br/><strong>التفسير</strong> يجيب على: لماذا.</p></div>
+            <div class="info-box"><h4>🎯 أسرع وأبطأ فترات النمو</h4><p><strong>أقصى سرعة:</strong> الجنينية + أول عامين + المراهقة.<br/><strong>أبطأ سرعة:</strong> الطفولة المتأخرة + الرشد.</p></div>
+            <div class="info-box"><h4>🎯 عمر الأم الخطر × الأنسب</h4><p><strong>الأنسب للإنجاب:</strong> 20 - 35 سنة.<br/><strong>الخطر (الفصل 3):</strong> أقل من 23 وأكثر من 39 سنة.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: QUIZZES -->
+      <section class="tab-pane" id="tab-quizzes">
+        <div id="quizMenuView">
+          <div class="card">
+            <div class="card-title">🚀 الامتحانات الشاملة (اختيار من متعدد + صح وغلط)</div>
+            <div class="quiz-grid">
+              <div class="quiz-selector-card" style="border-color: var(--accent);" onclick="startExamMode('comprehensive', 1)">
+                <span class="tag tag-blue">محاكاة حقيقية • 25 دقيقة</span>
+                <h4>الامتحان الشامل رقم 1</h4>
+                <p>30 سؤال عشوائي من الـ 7 فصول بمؤقت زمني ونتيجة وتقدير.</p>
+              </div>
+              <div class="quiz-selector-card" style="border-color: var(--accent);" onclick="startExamMode('comprehensive', 2)">
+                <span class="tag tag-blue">محاكاة حقيقية • 25 دقيقة</span>
+                <h4>الامتحان الشامل رقم 2</h4>
+                <p>30 سؤال عشوائي مختلف لقياس مستواك قبل اللجنة.</p>
+              </div>
+              <div class="quiz-selector-card" style="border-color: var(--accent);" onclick="startExamMode('comprehensive', 3)">
+                <span class="tag tag-blue">محاكاة حقيقية • 25 دقيقة</span>
+                <h4>الامتحان الشامل رقم 3</h4>
+                <p>30 سؤال متنوع لتثبيت كل التفاصيل والأرقام والنظريات.</p>
+              </div>
+              <div class="quiz-selector-card" style="border-color: var(--amber);" onclick="startExamMode('prev2020', 0)">
+                <span class="tag tag-amber">امتحان سابق موضوعي</span>
+                <h4>نموذج د. ميادة فاروق 2019/2020</h4>
+                <p>أسئلة الاختيار من متعدد + الصواب والخطأ كاملة بالشرح المصري.</p>
+              </div>
+              <div class="quiz-selector-card" style="border-color: var(--green);" onclick="startExamMode('truefalse', 0)">
+                <span class="tag tag-green">صح أم خطأ</span>
+                <h4>بنك أسئلة الصواب والخطأ (15 سؤال)</h4>
+                <p>تدريب سريع على تكات الصح والغلط اللي بتوقع في الامتحان.</p>
+              </div>
+              <div class="quiz-selector-card" style="border-color: var(--red);" onclick="startMistakesReview()">
+                <span class="tag tag-red">مخصص لك</span>
+                <h4>مراجعة غلطاتي (<span id="quizMenuMistakes">0</span> سؤال)</h4>
+                <p>كل سؤال غلطت فيه بيتجمع هنا تلقائي عشان تحله تاني وتصفره.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">📚 اختبارات موضوعية مخصصة لكل فصل (الفصول 1 - 7)</div>
+            <div class="quiz-grid">
+              <div class="quiz-selector-card" onclick="startChapterQuiz(1)">
+                <span class="tag tag-blue">الفصل 1</span>
+                <h4>النشأة والنظريات والغدد</h4>
+                <p>15 سؤال MCQ + تصحيح فوري بالشرح.</p>
+              </div>
+              <div class="quiz-selector-card" onclick="startChapterQuiz(2)">
+                <span class="tag tag-purple">الفصل 2</span>
+                <h4>مناهج البحث والبيئة</h4>
+                <p>15 سؤال MCQ + تصحيح فوري بالشرح.</p>
+              </div>
+              <div class="quiz-selector-card" onclick="startChapterQuiz(3)">
+                <span class="tag tag-amber">الفصل 3</span>
+                <h4>المرحلة الجنينية</h4>
+                <p>15 سؤال MCQ + تصحيح فوري بالشرح.</p>
+              </div>
+              <div class="quiz-selector-card" onclick="startChapterQuiz(4)">
+                <span class="tag tag-green">الفصل 4</span>
+                <h4>المهد والرضاعة (0-2)</h4>
+                <p>15 سؤال MCQ + تصحيح فوري بالشرح.</p>
+              </div>
+              <div class="quiz-selector-card" onclick="startChapterQuiz(5)">
+                <span class="tag tag-blue">الفصل 5</span>
+                <h4>الطفولة المبكرة (2-6)</h4>
+                <p>15 سؤال MCQ + تصحيح فوري بالشرح.</p>
+              </div>
+              <div class="quiz-selector-card" onclick="startChapterQuiz(6)">
+                <span class="tag tag-green">الفصل 6</span>
+                <h4>الطفولة الوسطى والمتأخرة</h4>
+                <p>10 أسئلة MCQ + تصحيح فوري بالشرح.</p>
+              </div>
+              <div class="quiz-selector-card" onclick="startChapterQuiz(7)">
+                <span class="tag tag-amber">الفصل 7</span>
+                <h4>المراهقة ومشكلاتها</h4>
+                <p>12 سؤال MCQ + تصحيح فوري بالشرح.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="quizRunnerView" style="display:none;"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+// =========================================================
+// DATA: ALL 7 CORE CHAPTERS (Nothing canceled, no essays)
+// =========================================================
+const CHAPTERS = [
+  {
+    id: 1,
+    shortTitle: "الفصل 1: النشأة والنظريات",
+    title: "الفصل الأول: نشأة علم نفس النمو وتطوره ونظرياته والغدد الصماء",
+    html: `
+      <div class="card">
+        <div class="card-title">1) الحضارات والعلماء (مين قال إيه؟)</div>
+        <div class="sub-grid">
+          <div class="info-box"><h4>المصرية القديمة</h4><p><strong>أخناتون:</strong> صوّر حياة الجنين في بطن أمه وأهمية رعايته قبل ما يتولد.</p></div>
+          <div class="info-box"><h4>الإغريقية</h4><p><strong>أفلاطون:</strong> اتكلم عن التكاثر ومبادئ النمو.<br/><strong>أرسطو:</strong> ركّز على الفروق الفردية ودور الأسرة في التنشئة.</p></div>
+          <div class="info-box"><h4>القرن 17</h4><p><strong>جون لوك:</strong> الطفل بيتولد <em>صفحة بيضاء</em> (Tabula Rasa)، والبيئة والعادات والدوافع هي اللي بتشكله.</p></div>
+          <div class="info-box"><h4>القرن 18</h4><p><strong>جان جاك روسو:</strong> صاحب كتاب <em>إميل</em>. شايف إن الطفل <strong>خير بطبعه</strong> ولازم نسيبله الحرية المطلقة ينمو طبيعي.</p></div>
+          <div class="info-box"><h4>القرن 19</h4><p><strong>بستالوزي:</strong> تأثر بأرسطو.<br/><strong>تيديمان وفرويد:</strong> الملاحظة العلمية والقوانين المنظمة للنمو.</p></div>
+          <div class="info-box"><h4>القرن 20</h4><p><strong>جون ديوي:</strong> التعلم بالعمل والنشاط.<br/><strong>بياجيه:</strong> النمو العقلي المعرفي.<br/><strong>إريك إريكسون:</strong> النمو النفسي الاجتماعي.</p></div>
+        </div>
+        <div class="callout amber">
+          <strong>🌟 التقسيم العربي والإسلامي (9 مراحل بالترتيب):</strong><br/>
+          1. <strong>الجنين</strong> → 2. <strong>الوليد</strong> → 3. <strong>الفطيم</strong> → 4. <strong>الدراج</strong> → 5. <strong>الخماسي</strong> → 6. <strong>المثغور</strong> (سقوط الأسنان اللبنية) → 7. <strong>المثغر</strong> (ظهور الدائمة) → 8. <strong>المترعرع / الناشئ</strong> → 9. <strong>اليافع / المراهق</strong>.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2) التعريفات والأهداف ومبادئ النمو الـ 9</div>
+        <ul>
+          <li><strong>التغيرات العضوية:</strong> شكل الجسم، الأعضاء، والغدد. &nbsp;|&nbsp; <strong>التغيرات الوظيفية:</strong> التفكير، الانفعال، والسلوك.</li>
+          <li><strong>التغيرات الإيجابية:</strong> من الرحم لحد الرشد. &nbsp;|&nbsp; <strong>الانحدارية السلبية:</strong> بعد الرشد للشيخوخة.</li>
+          <li><strong>الأهداف:</strong> <strong>الوصف</strong> (ماذا وكيف — <em>أبسط الأهداف وأكثرها أساسية</em>)، <strong>التفسير</strong> (لماذا)، <strong>التدخل والتحكم والتنبؤ</strong>.</li>
+        </ul>
+        <div class="callout accent">
+          <strong>📌 مبادئ وقوانين النمو الـ 9:</strong><br/>
+          (1) عملية ديناميكية مستمرة، (2) سرعة النمو غير ثابتة: <strong>أقصاها</strong> الجنينية وأول عامين والمراهقة، و<strong>أبطؤها</strong> الطفولة المتأخرة والرشد، (3) بيمر بمراحل متميزة، (4) فروق فردية حتى بين التوائم المتماثلة، (5) إمكانية التنبؤ، (6) يسير من العام للخاص، (7) شروط داخلية وخارجية، (8) متكامل ومترابط، (9) فترات حرجة حساسة.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">3) نظرية جان بياجيه (المعرفي) + النقد</div>
+        <p style="margin-bottom:8px;">بياجيه بيعتمد على عمليتين: <strong>التمثيل (Assimilation)</strong> دمج معلومة جديدة في خبرة قديمة، و<strong>المواءمة (Accommodation)</strong> تعديل التفكير القديم ليناسب الموقف الجديد.</p>
+        <div class="sub-grid">
+          <div class="info-box"><h4>1. الحس حركية (0 - 2 سنة)</h4><p>سلوك انعكاسي، ومسافة ضيقة جداً بين المثير والاستجابة.</p></div>
+          <div class="info-box"><h4>2. ما قبل العمليات (2 - 7)</h4><p>لغة ورموز، <strong>تمركز حول الذات</strong>، وغياب الاستدلال المنطقي.</p></div>
+          <div class="info-box"><h4>3. العمليات العيانية / المحسوسة (7 - 11)</h4><p>تصنيف وترتيب، ثبات الكم والوزن، وسائل ملموسة.</p></div>
+          <div class="info-box"><h4>4. العمليات الشكلية / المجردة (12+، وتكتمل 15-20)</h4><p>تفكير علمي منطقي وفرضيات وقياس.</p></div>
+        </div>
+        <div class="callout amber">
+          <strong>نقد بياجيه:</strong> <strong>ألكين (1961)</strong> العمليات المجردة أقل نمواً لدى النساء • <strong>أرلن (1975)</strong> إيجاد المشكلات • <strong>ريجل (1973-1975)</strong> التفكير الجدلي • <strong>لابوف-فيف (1972)</strong> التفكير النسبي العملي.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4) نظرية التحليل النفسي لسيجموند فرويد</div>
+        <ul>
+          <li><strong>البناء النفسي:</strong> <strong>الهو (Id)</strong> مبدأ اللذة | <strong>الأنا (Ego)</strong> مبدأ الواقع | <strong>الأنا العليا (Superego)</strong> الضمير.</li>
+          <li><strong>مفاهيم أساسية:</strong> <strong>الليبيدو</strong> (طاقة الغريزة الجنسية)، <strong>التثبيت</strong> (تعلق بمرحلة)، <strong>النكوص</strong> (رجوع لمرحلة سابقة عند الضغط).</li>
+        </ul>
+        <div class="sub-grid">
+          <div class="info-box"><h4>1. الفمية (0-2)</h4><p>الرضاعة. التثبيت: تدخين / قضم أظافر.</p></div>
+          <div class="info-box"><h4>2. الشرجية (2-3)</h4><p>الإخراج. التثبيت: العناد / البخل / الإسراف.</p></div>
+          <div class="info-box"><h4>3. الأوديبية (3-6)</h4><p>أوديب للذكر وإلكترا للأنثى، <strong>بتتحل بالتوحد</strong>.</p></div>
+          <div class="info-box"><h4>4. الكمون (6-12)</h4><p>خمود النشاط الجنسي واستقرار انفعالي.</p></div>
+          <div class="info-box"><h4>5. الجنسية المثلية (12-15)</h4><p>نضج الغدد قبل النضج الاجتماعي.</p></div>
+          <div class="info-box"><h4>6. الجنسية الغيرية (15+)</h4><p>علاقات ناضجة متزنة مع الجنس الآخر.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">5) الغدد الصماء المؤثرة في النمو</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الغدة</th><th>المكان / الهرمون</th><th>نقص أو زيادة الإفراز</th></tr></thead>
+            <tbody>
+              <tr><td><strong>الصنوبرية</strong></td><td>أعلى المخ</td><td>تضمر قبل البلوغ عند سن <strong>17 سنة</strong>.</td></tr>
+              <tr><td><strong>النخامية</strong></td><td>منتصف الرأس (هرمون النمو)</td><td>نقص قبل البلوغ = <strong>قزامة (~50 سم)</strong> | زيادة قبل البلوغ = <strong>عملقة</strong> | بعد البلوغ = <strong>تضخم الأطراف والفك</strong>.</td></tr>
+              <tr><td><strong>الدرقية</strong></td><td>الرقبة (الثيروكسين واليود)</td><td>نقص قبل البلوغ = توقف الطول وضعف عقلي | بعد البلوغ = <strong>مكسيديما</strong> | زيادة بعد البلوغ = <strong>جريفز وجحوظ العينين</strong>.</td></tr>
+              <tr><td><strong>جارات الدرقية</strong></td><td>4 فصوص</td><td>تنظيم <strong>الكالسيوم</strong> في الدم والعظام.</td></tr>
+              <tr><td><strong>الكظرية</strong></td><td>فوق الكلية</td><td>مواجهة الطوارئ والانفعال والتوازن الداخلي.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 2,
+    shortTitle: "الفصل 2: مناهج البحث",
+    title: "الفصل الثاني: مناهج البحث والعوامل البيئية والوسائط التربوية",
+    html: `
+      <div class="card">
+        <div class="card-title">1) المنهج الوصفي والملاحظة</div>
+        <ul>
+          <li><strong>الحالة (State):</strong> مؤقتة زي الغضب والخوف. &nbsp;|&nbsp; <strong>السمة (Trait):</strong> ثابتة نسبياً زي الانطوائية والتسلطية.</li>
+          <li><strong>الملاحظة 3 أنواع:</strong>
+            <ul>
+              <li><strong>المنظمة الخارجية:</strong> مشاهدة مباشرة (علمية وموضوعية).</li>
+              <li><strong>المنظمة الداخلية:</strong> تأمل باطني (غير موضوعية، نادراً ما تُستخدم).</li>
+              <li><strong>العرضية / العفوية:</strong> زي ملاحظة الأمهات (ليست علمية لأنها ذاتية).</li>
+            </ul>
+          </li>
+          <li><strong>أساليب الوصفي:</strong> (1) <strong>المسح</strong> (مدرسي، تحليل عمل، وثائق، رأي عام، مجتمع محلي)، (2) <strong>العلاقات المتبادلة</strong> (دراسة حالة، حضارية مقارنة، ارتباطية)، (3) <strong>الدراسات التطورية</strong> (طولية ومستعرضة).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2) الطولية × المستعرضة + التجريبي والكلينيكي</div>
+        <div class="sub-grid">
+          <div class="info-box"><h4>الدراسات الطولية</h4><p>عينة صغيرة (1-5)، زمن طويل، دقيقة جداً. عيوبها: التكلفة، سقوط العينة، وصعوبة التعميم.</p></div>
+          <div class="info-box"><h4>الدراسات المستعرضة</h4><p>مئات الأشخاص، زمن قصير، أقل تكلفة. عيوبها: أقل دقة وأخطاء اختيار العينة.</p></div>
+          <div class="info-box"><h4>المنهج التجريبي</h4><p><strong>أدق المناهج العلمية.</strong> خصائصه: الموضوعية، التنظيم، إمكانية التحكم، والتعميم.</p></div>
+          <div class="info-box"><h4>المنهج الكلينيكي</h4><p>للتشخيص النفسي واستخدمه <strong>بياجيه</strong> (حوار، ملاحظة منظمة، لعب، رسم، اختبارات إسقاطية).</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">3) البيئة والوسائط التربوية الـ 5 والعوامل الفردية</div>
+        <div class="sub-grid">
+          <div class="info-box"><h4>1. الأسرة</h4><p><strong>الأم</strong> هي المصدر الأساسي للإشباع.</p></div>
+          <div class="info-box"><h4>2. المؤسسات التعليمية</h4><p>رياض الأطفال (3-6 سنوات)، والمدرسة الرسمية الإلزامية.</p></div>
+          <div class="info-box"><h4>3. جماعة الأقران</h4><p>انضمام اختياري، قايمة على <strong>الندية والمساواة</strong>.</p></div>
+          <div class="info-box"><h4>4. وسائل الإعلام + 5. دور العبادة</h4><p>تشكيل القيم والاتجاهات والوعي الديني والاجتماعي.</p></div>
+        </div>
+        <div class="callout amber">
+          <strong>العوامل الفردية البيئية:</strong> الغذاء (هدم وبناء) • النضج والتعلم (التدريب قبل النضج يفشل ويسبب إحباط) • الولادة المبتسرة • عمر الوالدين (الأنسب <strong>20-35 سنة</strong>، وبعد 40 تزيد التشوهات) • المرض والحوادث • السمات الخلقية • الجنس.
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 3,
+    shortTitle: "الفصل 3: المرحلة الجنينية",
+    title: "الفصل الثالث: المرحلة الجنينية (ما قبل الميلاد)",
+    html: `
+      <div class="card">
+        <div class="card-title">1) أرقام البداية والمراحل الـ 3</div>
+        <p>البداية خلية واحدة قطرها <strong>0.1 ملم</strong> → عند الميلاد <strong>200 ألف مليون خلية</strong>، وزن <strong>3 كجم</strong>، طول <strong>50 سم</strong>. عدد الصبغيات: <strong>23 زوج (46 كروموسوم)</strong>.</p>
+        <div class="sub-grid">
+          <div class="info-box"><h4>1. البويضة المخصبة / الزيجوت</h4><p>الإخصاب لنهاية الأسبوع الثاني: طبقة <strong>التروفوبلاست</strong> للحماية والتغذية و<strong>المعاليق</strong> (10-14 يوم).</p></div>
+          <div class="info-box"><h4>2. الجنين الخلوي / الإمبريوني (أخطر المراحل)</h4><p>نهاية الأسبوع الثاني لنهاية الشهر الثاني. الكيس والسائل الأمينوني، الحبل السري، المشيمة. الوزن نهاية الثاني <strong>35-40 جم</strong> والطول <strong>3 سم</strong>.</p></div>
+          <div class="info-box"><h4>3. الجنين الميتوسي</h4><p>نهاية الشهر الثاني للميلاد: زيادة الحجم والوزن (40 ← 3000 جم) والطول (2.5 ← 50 سم).</p></div>
+        </div>
+        <div class="callout accent">
+          <strong>الطبقات الـ 3:</strong><br/>
+          • <strong>الإكتوديرم (خارجية):</strong> جلد، شعر، أظافر، أعصاب، مخ، نخاع شوكي.<br/>
+          • <strong>الميزوديرم (وسطى):</strong> عضلات، جهاز بولي، دم.<br/>
+          • <strong>الإندوديرم (داخلية):</strong> جهاز هضمي، استاكيوس، قصبة هوائية، رئتين، كبد، بنكرياس، درقية.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2) التطورات شهر بشهر</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الشهر</th><th>أهم التطورات</th><th>نسبة الرأس للجسم</th></tr></thead>
+            <tbody>
+              <tr><td><strong>الثاني</strong></td><td>عينين، أذنين، أنف، أطراف، جهاز تناسلي</td><td>نصف الجسم (1:1)</td></tr>
+              <tr><td><strong>الثالث</strong></td><td>براعم الـ 20 سن لبني، أصابع اليدين، نشاط الهضم والكلى، حركات خافتة لا تدركها الحامل</td><td>أقل من النصف تدريجياً</td></tr>
+              <tr><td><strong>الرابع</strong></td><td>حركة تدركها الحامل <em>ذات الخبرة</em>، نمو الأرجل</td><td>ثلث الجسم</td></tr>
+              <tr><td><strong>الخامس</strong></td><td>حركة واضحة حتى لغير ذات الخبرة، شعر غزير، أظافر</td><td>أكبر قليلاً من الربع</td></tr>
+              <tr><td><strong>السادس</strong></td><td>حركة اهتزازية، تفتح العينين <em>بدون إبصار</em></td><td>حوالي الربع+</td></tr>
+              <tr><td><strong>السابع للولادة</strong></td><td>مكتمل عضوياً (1.5 ← 3 كجم وطول 50 سم)</td><td><strong>ربع الجسم</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">3) العوامل الـ 14 المؤثرة في المرحلة الجنينية</div>
+        <ul>
+          <li><strong>الوراثة:</strong> الضعف العقلي العائلي (متنحي)، الفصام، الهوس، الاكتئاب.</li>
+          <li><strong>التسمم الحملي:</strong> مبكر = قيء شديد | متأخر = ضغط، زلال، تورم، تشنجات، غيبوبة. (وفيات الأم <strong>8%</strong> والجنين <strong>33%</strong>).</li>
+          <li><strong>عمر الأم:</strong> خطر أقل من <strong>23</strong> وأكثر من <strong>39</strong> سنة.</li>
+          <li><strong>الحصبة الألمانية (أول 3-4 شهور):</strong> إعتام عدسة، صم وبكم، تخلف عقلي، مشاكل قلب.</li>
+          <li><strong>عامل ريزوس (Rh):</strong> موجود عند <strong>85%</strong> من الناس. المشكلة لو الأم سالبة والأب موجب (بنسبة <strong>1:200</strong> بعد الطفل الأول).</li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: 4,
+    shortTitle: "الفصل 4: المهد والرضاعة",
+    title: "الفصل الرابع: مرحلة المهد والرضاعة (0 - 2 سنة)",
+    html: `
+      <div class="card">
+        <div class="card-title">1) الجسمي والفسيولوجي</div>
+        <div class="sub-grid">
+          <div class="info-box"><h4>الجسمي</h4><p>الأسنان تبدأ الشهر <strong>6</strong> وتكتمل الشهر <strong>30</strong>. الطول: 4 شهور (<strong>60 سم</strong>)، سنة (<strong>75 سم</strong>)، سنتين (<strong>85 سم</strong>). الوزن: 4 شهور (<strong>6 كجم</strong>). التحام اليافوخ نهاية السنة الثانية.</p></div>
+          <div class="info-box"><h4>الفسيولوجي</h4><p>النبض: <strong>130-150</strong> عند الولادة ← <strong>117</strong> بعد أيام. التنفس: <strong>35</strong> الأسبوع الأول ← <strong>27</strong> بعد عام. النوم: <strong>15-20 ساعة</strong> يومياً.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2) الحسي والحركي والعقلي (بياجيه الـ 6)</div>
+        <ul>
+          <li><strong>الحسي:</strong> التذوق (<em>أكثر اكتمالاً</em>) | الشم (<em>أقوى الحواس</em>) | السمع (<em>أقل اكتمالاً</em>) | النظر (يتتبع بعد 10 أسابيع، نهاية العامين طول نظر) | اللمس (ألم ضعيف بالأيام الأولى).</li>
+          <li><strong>الحركي:</strong> <strong>المشي</strong> أهم إنجازات المرحلة.</li>
+          <li><strong>مراحل بياجيه الـ 6 للحس حركية:</strong> (1) الأفعال المنعكسة → (2) الإرجاع الدورية → (3) الثانوية (4-6 شهور) → (4) التآزر بين الثانوية (7-10 شهور: إزاحة وسادة للوصول للعبة) → (5) الثالثة (11-18 شهر) → (6) اختراع وسائل جديدة (18-24 شهر).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">3) اللغوي والانفعالي والاجتماعي والمواقف المهمة</div>
+        <ul>
+          <li><strong>اللغوي (نادر قاسم 1989):</strong> اللغة عملة ذات وجهين (تفكير وكلام). نهاية 18 شهر (<strong>12-20 كلمة</strong>)، سنتين (<strong>200+ كلمة</strong> وجملة من كلمتين).</li>
+          <li><strong>الانفعالي (واطسون - 3 انفعالات):</strong> الحب، الغضب (تقييد الحركة)، الخوف (فقدان السند أو صوت عالٍ).</li>
+          <li><strong>الاجتماعي والمواقف:</strong> أول علاقة مع <strong>الأم</strong>، اللعب منفرداً. الفطام تدريجي من السادس ولا يتجاوز عامين. ضبط الإخراج أنسب وقت <strong>الشهر 18</strong> والمتأخر أفضل من المبكر.</li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: 5,
+    shortTitle: "الفصل 5: الطفولة المبكرة",
+    title: "الفصل الخامس: مرحلة الطفولة المبكرة (2 - 6 سنوات)",
+    html: `
+      <div class="card">
+        <div class="card-title">1) التسمية والجسمي والفسيولوجي والحركي</div>
+        <p><strong>ماريا مونتسوري</strong> بتسميها <strong>«الفترة الحساسة»</strong>.</p>
+        <div class="sub-grid">
+          <div class="info-box"><h4>الجسمي</h4><p>اكتمال الأسنان المؤقتة (<strong>20 سن وضرس</strong>). زيادة الطول <strong>4.5 سم/سنة</strong>، والوزن <strong>1 كجم/سنة</strong>. الأولاد أكثر نسيج عضلي والبنات أكثر أنسجة دهنية.</p></div>
+          <div class="info-box"><h4>الفسيولوجي والحركي</h4><p>وزن المخ <strong>90%</strong> من الراشد! النوم 10 ساعات ليلاً. عضلات كبيرة ثم صغيرة.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2) الحسي والعقلي واللغوي والانفعالي والحاجات</div>
+        <ul>
+          <li><strong>الحسي:</strong> إدراك الأعداد (2)، العد 1-20 (3)، مفاهيم عددية (5). الزمن: الحاضر (2)، الغد (3)، الماضي (4). البصر طول نظر.</li>
+          <li><strong>اللغوي (حامد زهران 1997):</strong> كلمة واحدة (11 شهر) ← كلمتين (27 شهر) ← جملة قصيرة (4 سنوات) ← جملة كاملة (الرابعة، 5 كلمات).</li>
+          <li><strong>الانفعالي والاجتماعي والجنسي:</strong> البنات أكثر خوفاً والأولاد أكثر عدوانية. عنيد (2-3)، متعاون (4-5)، منافسة (6). جنسياً: <strong>القضيبية (Phallic)</strong>.</li>
+          <li><strong>الحاجات الأساسية:</strong> الطمأنينة والأمن • المهارة اللغوية • حب الاستطلاع (غير لفظي / لفظي) • المعرفة والفهم.</li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: 6,
+    shortTitle: "الفصل 6: الوسطى والمتأخرة",
+    title: "الفصل السادس: الطفولة الوسطى والمتأخرة (6 - 12 سنة)",
+    html: `
+      <div class="card">
+        <div class="card-title">1) خصائص النمو في المرحلة (فصل أساسي مقرر بالكامل)</div>
+        <div class="sub-grid">
+          <div class="info-box"><h4>الجسمي والفسيولوجي</h4><p>معدل النمو <strong>أبطأ</strong> من المراحل السابقة لكنه مستمر ومتزن، وتزداد قوة العضلات والقدرة على التحمل.</p></div>
+          <div class="info-box"><h4>المعرفي واللغوي</h4><p>مرحلة <strong>العمليات العيانية المحسوسة</strong> عند بياجيه (تصنيف، ترتيب، ثبات الكم والوزن). الثروة اللغوية بتوصل <strong>2500 كلمة</strong> عند سن 6 سنين.</p></div>
+          <div class="info-box"><h4>الانفعالي والاجتماعي</h4><p>مرحلة <strong>الكمون</strong> عند فرويد (خمود جنسي واستقرار انفعالي نسبي)، وزيادة دور المدرسة وجماعة الأقران في التنشئة.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2) مشكلات الطفولة الشائعة وطرق علاجها</div>
+        <ul>
+          <li><strong>مشكلات التغذية:</strong> فقدان الشهية أو الإفراط وسوء التغذية.</li>
+          <li><strong>مشكلات النوم:</strong> الأرق، الكوابيس، المشي أثناء النوم. <strong>الحرمان من النوم 4 أيام يسبب هلاوس!</strong></li>
+          <li><strong>مشكلات الإخراج (التبول اللاإرادي):</strong> يحتاج علاجاً متكاملاً: <strong>طبي + نفسي + سلوكي</strong> (مثل جهاز <em>الإنذار البولي</em>).</li>
+          <li><strong>مشكلات النطق والطلاقة:</strong> تُقاس بـ 3 عناصر رئيسية: <strong>الاسترسال، السرعة، والجهد</strong>.</li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: 7,
+    shortTitle: "الفصل 7: المراهقة ومشكلاتها",
+    title: "الفصل السابع: مرحلة المراهقة (12 - 21 سنة) ومشكلاتها النفسية والاجتماعية",
+    html: `
+      <div class="card">
+        <div class="card-title">1) تقسيم المراهقة ومظاهرها وجماعة الرفاق</div>
+        <div class="sub-grid">
+          <div class="info-box"><h4>التقسيم العمري للمراهقة</h4><p><strong>مبكرة:</strong> 12 - 15 سنة (مقابلة للمثلية عند فرويد).<br/><strong>وسطى:</strong> 15 - 18 سنة.<br/><strong>متأخرة:</strong> 18 - 21 سنة.</p></div>
+          <div class="info-box"><h4>جماعة الرفاق</h4><p>4 صور: <strong>الرفقة الحميمية</strong>، <strong>الشلة (3-4 أفراد)</strong>، <strong>الجمهرة</strong>، و<strong>العصابة</strong>. وأهم وظيفة لها تحقيق <strong>الاستقلال</strong> للمراهق.</p></div>
+        </div>
+        <div class="callout green">
+          <strong>متطلبات النمو الانفعالي والاجتماعي للمراهق:</strong> تحقيق التوافق الشخصي والاجتماعي، وتقبل التغيرات الجسدية (البلوغ والمظاهر الجنسية الثانوية)، و<strong>تخفيف الضغوط الوالدية</strong>.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2) أبرز مشكلات المراهقة والشباب (مقررة كاختيارات وصح وغلط)</div>
+        <div class="sub-grid">
+          <div class="info-box"><h4>الاكتئاب</h4><p>اضطراب مزاجي يتسم بالحزن وفقدان المتعة. أسبابه <strong>بيولوجية + نفسية + اجتماعية</strong>. علاجه دوائي + نفسي (معرفي سلوكي) + دعم أسري.</p></div>
+          <div class="info-box"><h4>إدمان الهاتف المحمول</h4><p>استخدام مفرط يضر بـ <strong>التحصيل الدراسي والعلاقات الاجتماعية</strong>. أسبابه الفراغ والهروب من الواقع. علاجه تنظيم الوقت وأنشطة بديلة.</p></div>
+          <div class="info-box"><h4>التعلق العاطفي غير الآمن</h4><p>قلق مفرط من الفقد أو خوف من القرب نتيجة تربية غير مستقرة. علاجه بناء الثقة بالنفس والوعي بالحدود العاطفية.</p></div>
+          <div class="info-box"><h4>العزلة الاجتماعية</h4><p>انسحاب الفرد من التفاعل مع الآخرين بسبب الخجل أو التنمر أو الفشل الاجتماعي. علاجها دمج تدريجي في أنشطة جماعية.</p></div>
+        </div>
+      </div>
+    `
+  }
+];
+
+// =========================================================
+// DATA: FLASHCARDS (All 7 Chapters)
+// =========================================================
+const FLASHCARDS = [
+  { ch: 1, q: "مين قال إن الطفل بيولد صفحة بيضاء؟", a: "جون لوك (القرن 17) — والعادات والدوافع هي اللي بتشكله." },
+  { ch: 1, q: "الفرق بين المثغور والمثغر عند العرب؟", a: "المثغور: سقوط الأسنان اللبنية. المثغر: ظهور الأسنان الدائمة." },
+  { ch: 1, q: "ما هو أبسط أهداف علم نفس النمو وأكثرها أساسية؟", a: "الوصف (يجيب على ماذا وكيف)." },
+  { ch: 1, q: "نقص هرمون النمو قبل البلوغ vs زيادته بعد البلوغ؟", a: "نقصه قبل البلوغ = قزامة (~50 سم). زيادته بعد البلوغ = تضخم الأطراف والفك." },
+  { ch: 1, q: "نقص الثيروكسين بعد البلوغ vs زيادته بعد البلوغ؟", a: "النقص = مكسيديما. الزيادة = جريفز وجحوظ العينين." },
+  { ch: 2, q: "الفرق بين الحالة (State) والسمة (Trait)؟", a: "الحالة مؤقتة (غضب/خوف). السمة ثابتة نسبياً (انطوائية/تسلطية)." },
+  { ch: 2, q: "أي المناهج يُعد أدق المناهج العلمية؟", a: "المنهج التجريبي (موضوعي، منظم، تحكم، تعميم)." },
+  { ch: 2, q: "ما هو العمر الأنسب للإنجاب؟", a: "من 20 إلى 35 سنة (بعد 40 تزيد التشوهات)." },
+  { ch: 3, q: "ما هي أخطر مراحل نمو الجنين؟", a: "المرحلة الثانية (الجنين الخلوي / الإمبريوني)." },
+  { ch: 3, q: "نسب وفيات التسمم الحملي؟", a: "وفيات الأم 8% وفيات الجنين 33%." },
+  { ch: 3, q: "متى يحدث خطر عامل ريزوس (Rh)؟", a: "لو الأم سالبة والأب موجب (بنسبة 1:200 بعد الطفل الأول)." },
+  { ch: 4, q: "أكثر الحواس اكتمالاً وأقواها وأقلها اكتمالاً؟", a: "التذوق أكثرها اكتمالاً، الشم أقواها، السمع أقلها اكتمالاً." },
+  { ch: 4, q: "ما هو أنسب وقت لضبط الإخراج؟", a: "الشهر 18، والمتأخر أفضل من المبكر." },
+  { ch: 5, q: "مين سمّت الطفولة المبكرة «الفترة الحساسة»؟", a: "ماريا مونتسوري." },
+  { ch: 5, q: "وزن المخ في الطفولة المبكرة؟", a: "90% من وزن مخ الراشد." },
+  { ch: 6, q: "حرمان الطفل من النوم كام يوم يسبب هلاوس؟", a: "4 أيام." },
+  { ch: 6, q: "كم تبلغ الثروة اللغوية عند سن 6 سنوات؟", a: "2500 كلمة." },
+  { ch: 7, q: "كم عدد أفراد «الشلة» في جماعة الرفاق؟", a: "من 3 إلى 4 أفراد." },
+  { ch: 7, q: "ما أهم وظيفة لجماعة الرفاق للمراهق؟", a: "تحقيق الاستقلال والندية." }
+];
+
+// =========================================================
+// DATA: NUMBERS BANK
+// =========================================================
+const NUMBERS_BANK = [
+  { val: "17 سنة", desc: "تضمر الغدة الصنوبرية قبل البلوغ عند سن 17 سنة" },
+  { val: "~50 سم", desc: "طول المصاب بالقزامة بسبب نقص هرمون النمو" },
+  { val: "20 - 35 سنة", desc: "العمر الأنسب للإنجاب" },
+  { val: "23 زوج / 46", desc: "عدد الصبغيات (الكروموسومات) في البويضة المخصبة" },
+  { val: "200 ألف مليون", desc: "عدد خلايا الجنين عند الميلاد" },
+  { val: "35-40 جم / 3 سم", desc: "وزن وطول الجنين نهاية الشهر الثاني" },
+  { val: "3 كجم / 50 سم", desc: "وزن وطول الجنين عند الميلاد" },
+  { val: "8% و 33%", desc: "وفيات الأم (8%) والجنين (33%) في التسمم الحملي" },
+  { val: "85% و 1:200", desc: "نسبة وجود عامل ريزوس Rh ونسبة الخطر بعد الأول" },
+  { val: "130-150 → 117", desc: "نبضات قلب الوليد وتنزل لـ 117 بعد أيام" },
+  { val: "35 → 27", desc: "معدل التنفس الأسبوع الأول وينزل بعد عام" },
+  { val: "15 - 20 ساعة", desc: "ساعات نوم الرضيع يومياً" },
+  { val: "الشهر 6 ← 30", desc: "بداية ظهور الأسنان اللبنية واكتمالها" },
+  { val: "الشهر 18", desc: "أنسب وقت لضبط الإخراج عند الرضيع" },
+  { val: "200+ كلمة", desc: "حصيلة الرضيع اللغوية عند سنتين" },
+  { val: "20 سن وضرس", desc: "اكتمال الأسنان المؤقتة بالطفولة المبكرة" },
+  { val: "90%", desc: "وزن المخ في الطفولة المبكرة من وزن الراشد" },
+  { val: "4.5 سم / 1 كجم", desc: "الزيادة السنوية للطول والوزن بالطفولة المبكرة" },
+  { val: "2500 كلمة", desc: "الثروة اللغوية للطفل عند سن 6 سنوات" },
+  { val: "4 أيام", desc: "الحرمان من النوم يسبب هلاوس" },
+  { val: "3 - 4 أفراد", desc: "عدد أفراد الشلة في جماعة الرفاق للمراهق" },
+  { val: "12 - 21 سنة", desc: "المدى العمري الكامل لمرحلة المراهقة" }
+];
+
+// =========================================================
+// DATA: OBJECTIVE QUESTIONS BANK (MCQ + True/False ONLY)
+// =========================================================
+const QUESTIONS = [
+  // CH 1 (15)
+  { id: "c1_1", ch: 1, q: "أي الحضارات القديمة صوّرت حياة الجنين في بطن أمه وأهمية رعايته؟", opts: ["الإغريقية", "المصرية القديمة (أخناتون)", "الرومانية", "الفارسية"], ans: 1, exp: "أخناتون في الحضارة المصرية القديمة هو اللي صوّر حياة الجنين في رحم أمه." },
+  { id: "c1_2", ch: 1, q: "صاحب فكرة أن الطفل يُولد «صفحة بيضاء» هو:", opts: ["أرسطو", "جان جاك روسو", "جون لوك", "بستالوزي"], ans: 2, exp: "جون لوك في القرن 17 قال إن الطفل صفحة بيضاء والبيئة والعادات بتشكله." },
+  { id: "c1_3", ch: 1, q: "في التقسيم العربي للنمو، المرحلة التي تظهر فيها الأسنان الدائمة تُسمى:", opts: ["المثغور", "المثغر", "الدراج", "الخماسي"], ans: 1, exp: "المثغور = سقوط اللبنية، أما المثغر = ظهور الدائمة." },
+  { id: "c1_4", ch: 1, q: "أبسط أهداف علم نفس النمو وأكثرها أساسية هو:", opts: ["التفسير", "التنبؤ", "الوصف", "التحكم"], ans: 2, exp: "الوصف بيجاوب على (ماذا وكيف) وهو أبسط الأهداف وأكثرها أساسية." },
+  { id: "c1_5", ch: 1, q: "يكون النمو في أبطأ حالاته خلال:", opts: ["المرحلة الجنينية والمراهقة", "أول عامين", "الطفولة المتأخرة والرشد", "الطفولة المبكرة"], ans: 2, exp: "أقصى سرعة = الجنينية وأول عامين والمراهقة. أبطأ سرعة = الطفولة المتأخرة والرشد." },
+  { id: "c1_6", ch: 1, q: "من مميزات مرحلة ما قبل العمليات عند بياجيه (2-7 سنوات):", opts: ["ثبات الكم والوزن", "التمركز حول الذات", "التفكير المجرد", "الاستدلال المنطقي"], ans: 1, exp: "الطفل في ما قبل العمليات بيبقى متمركز حول ذاته ويغيب عنده الاستدلال المنطقي." },
+  { id: "c1_7", ch: 1, q: "العالم الذي انتقد بياجيه وقال إن العمليات المجردة أقل نمواً لدى النساء هو:", opts: ["ألكين (1961)", "أرلن (1975)", "ريجل (1975)", "لابوف-فيف (1972)"], ans: 0, exp: "ألكين 1961 هو صاحب النقد ده." },
+  { id: "c1_8", ch: 1, q: "البناء النفسي الذي يعمل وفق «مبدأ اللذة» منذ الميلاد عند فرويد هو:", opts: ["الأنا (Ego)", "الهو (Id)", "الأنا العليا (Superego)", "الليبيدو"], ans: 1, exp: "الهو (Id) هو أقدم جزء وبيشتغل بمبدأ اللذة." },
+  { id: "c1_9", ch: 1, q: "تُحل عقدة أوديب وإلكترا عند فرويد من خلال:", opts: ["النكوص", "التثبيت", "التوحد", "القمع"], ans: 2, exp: "بتتحل بالتوحد مع الوالد من نفس الجنس." },
+  { id: "c1_10", ch: 1, q: "تثبيت الفرد في المرحلة الشرجية عند فرويد يؤدي غالباً إلى:", opts: ["التدخين وقضم الأظافر", "العناد والبخل أو الإسراف", "الخمول التام", "عقدة أوديب"], ans: 1, exp: "الفمية = تدخين/قضم أظافر، الشرجية = عناد/بخل/إسراف." },
+  { id: "c1_11", ch: 1, q: "الغدة التي تضمر قبل البلوغ عند سن 17 سنة هي:", opts: ["النخامية", "الدرقية", "الصنوبرية", "الكظرية"], ans: 2, exp: "الصنوبرية أعلى المخ وتضمر قبل البلوغ عند 17 سنة." },
+  { id: "c1_12", ch: 1, q: "زيادة هرمون النمو بعد البلوغ تؤدي إلى:", opts: ["قزامة", "عملقة", "تضخم الأطراف والفك", "مكسيديما"], ans: 2, exp: "قبل البلوغ = عملقة، بعد البلوغ = تضخم الأطراف والفك." },
+  { id: "c1_13", ch: 1, q: "نقص هرمون الثيروكسين بعد البلوغ يسبب:", opts: ["مرض جريفز", "مكسيديما", "القزامة", "التوتر"], ans: 1, exp: "نقص الثيروكسين بعد البلوغ = مكسيديما، أما الزيادة = جريفز." },
+  { id: "c1_14", ch: 1, q: "المسؤولة عن تنظيم الكالسيوم في الجسم هي الغدة:", opts: ["جارات الدرقية", "الصنوبرية", "النخامية", "الكظرية"], ans: 0, exp: "جارات الدرقية (4 فصوص) مسؤولة عن الكالسيوم." },
+  { id: "c1_15", ch: 1, q: "التغيرات التي تشمل التفكير والانفعال والسلوك تُسمى تغيرات:", opts: ["عضوية", "وظيفية", "انحدارية", "بيولوجية"], ans: 1, exp: "العضوية = شكل الجسم والأعضاء، أما الوظيفية = التفكير والانفعال والسلوك." },
+
+  // CH 2 (15)
+  { id: "c2_1", ch: 2, q: "في المنهج الوصفي، الغضب والخوف يُعتبران من أمثلة:", opts: ["السمة (Trait)", "الحالة (State)", "النضج", "المسح"], ans: 1, exp: "الحالة مؤقتة زي الغضب والخوف، السمة ثابتة نسبياً زي الانطوائية." },
+  { id: "c2_2", ch: 2, q: "الملاحظة التي تستخدمها الأمهات مع أطفالهن وتُعد غير علمية هي:", opts: ["المنظمة الخارجية", "المنظمة الداخلية", "العرضية أو العفوية", "التجريبية"], ans: 2, exp: "العرضية/العفوية ليست علمية لأنها ذاتية." },
+  { id: "c2_3", ch: 2, q: "الملاحظة المنظمة الداخلية (التأمل الباطني) تتسم بأنها:", opts: ["أدق أنواع الملاحظة", "غير موضوعية ونادراً ما تُستخدم", "أسهل على الأطفال", "تحتاج مئات الأشخاص"], ans: 1, exp: "التأمل الباطني غير موضوعي ونادراً ما يُستخدم." },
+  { id: "c2_4", ch: 2, q: "الدراسة التي تعتمد على عينة صغيرة (1-5 أفراد) وزمن طويل هي:", opts: ["المستعرضة", "الطولية", "المسحية", "الارتباطية"], ans: 1, exp: "الطولية دقيقة جداً لكن مكلفة وفيها سقوط عينة." },
+  { id: "c2_5", ch: 2, q: "من عيوب الدراسات المستعرضة:", opts: ["التكلفة العالية جداً", "سقوط العينة", "أقل دقة وأخطاء اختيار العينة", "طول الزمن"], ans: 2, exp: "المستعرضة سريعة وأقل تكلفة لكن أقل دقة." },
+  { id: "c2_6", ch: 2, q: "يُعد أدق مناهج البحث العلمي في علم نفس النمو:", opts: ["الوصفي", "التجريبي", "التاريخي", "العرضي"], ans: 1, exp: "التجريبي أدق المناهج لوجود الموضوعية والتنظيم والتحكم." },
+  { id: "c2_7", ch: 2, q: "المنهج الذي استخدمه بياجيه للتشخيص النفسي هو:", opts: ["الكلينيكي", "المسحي", "الارتباطي", "العرضي"], ans: 0, exp: "المنهج الكلينيكي استخدمه بياجيه (حوار، لعب، رسم، اختبارات إسقاطية)." },
+  { id: "c2_8", ch: 2, q: "تُعد المصدر الأساسي لإشباع حاجات الطفل في الأسرة:", opts: ["الأم", "المدرسة", "الأقران", "الإعلام"], ans: 0, exp: "الأم هي المصدر الأساسي للإشباع والأمان." },
+  { id: "c2_9", ch: 2, q: "الجماعة التي يكون الانضمام إليها اختيارياً وقائمة على الندية والمساواة:", opts: ["الأسرة", "المدرسة", "جماعة الأقران", "رياض الأطفال"], ans: 2, exp: "جماعة الأقران بتعتمد على الاختيار والندية والمساواة." },
+  { id: "c2_10", ch: 2, q: "العمر الأنسب للوالدين للإنجاب من الناحية البيئية والصحية:", opts: ["15-20 سنة", "20-35 سنة", "40-50 سنة", "فوق 45 سنة"], ans: 1, exp: "الأنسب من 20 لـ 35 سنة وبعد 40 بتزيد التشوهات." },
+  { id: "c2_11", ch: 2, q: "تدريب الطفل على مهارة قبل وصوله للنضج المناسب يؤدي إلى:", opts: ["التفوق السريع", "الفشل والإحباط", "العبقرية", "الثبات الانفعالي"], ans: 1, exp: "التدريب قبل النضج يفشل ويسبب إحباط." },
+  { id: "c2_12", ch: 2, q: "تحليل الوثائق وتحليل العمل والرأي العام من أساليب:", opts: ["المنهج التجريبي", "أسلوب المسح", "الكلينيكي", "الطولية"], ans: 1, exp: "كلها من أساليب المسح في المنهج الوصفي." },
+  { id: "c2_13", ch: 2, q: "تغطي رياض الأطفال المرحلة العمرية:", opts: ["0-2 سنة", "3-6 سنوات", "6-12 سنة", "12-15 سنة"], ans: 1, exp: "رياض الأطفال من 3 إلى 6 سنوات." },
+  { id: "c2_14", ch: 2, q: "من العوامل التي تؤثر على عمليتي الهدم والبناء في الجسم:", opts: ["الغذاء", "الإعلام", "الرسم", "اللعب"], ans: 0, exp: "الغذاء مسؤول عن الهدم والبناء." },
+  { id: "c2_15", ch: 2, q: "الدراسات التي تقارن بين حضارات مختلفة هي الدراسات:", opts: ["الحضارية المقارنة", "الطولية", "التجريبية", "المسحية"], ans: 0, exp: "من أساليب العلاقات المتبادلة." },
+
+  // CH 3 (15)
+  { id: "c3_1", ch: 3, q: "عدد الصبغيات (الكروموسومات) في الخلية البشرية المخصبة:", opts: ["23 كروموسوم", "46 كروموسوم (23 زوج)", "12 زوج", "64 كروموسوم"], ans: 1, exp: "23 زوج = 46 كروموسوم." },
+  { id: "c3_2", ch: 3, q: "الطبقة الخارجية في الزيجوت المسؤولة عن الحماية والتغذية تُسمى:", opts: ["التروفوبلاست", "الميزوديرم", "الإندوديرم", "العلقة"], ans: 0, exp: "التروفوبلاست هي الطبقة الخارجية للزيجوت." },
+  { id: "c3_3", ch: 3, q: "أخطر مراحل المرحلة الجنينية هي:", opts: ["الزيجوت", "الجنين الخلوي / الإمبريوني", "الجنين الميتوسي", "الولادة"], ans: 1, exp: "لأن فيها بتتكون الأعضاء الأساسية والطبقات الـ 3." },
+  { id: "c3_4", ch: 3, q: "يتكون الجهاز العصبي والمخ والجلد والشعر والأظافر من طبقة:", opts: ["الإكتوديرم", "الميزوديرم", "الإندوديرم", "التروفوبلاست"], ans: 0, exp: "الإكتوديرم (الخارجية)." },
+  { id: "c3_5", ch: 3, q: "يتكون الجهاز الهضمي والكبد والبنكرياس والدرقية من طبقة:", opts: ["الإكتوديرم", "الميزوديرم", "الإندوديرم", "المعاليق"], ans: 2, exp: "الإندوديرم (الداخلية)." },
+  { id: "c3_6", ch: 3, q: "في الشهر الثاني من الحمل تكون نسبة الرأس للجسم:", opts: ["ربع الجسم", "ثلث الجسم", "نصف الجسم (1:1)", "خمس الجسم"], ans: 2, exp: "في الثاني نصف الجسم، في الرابع الثلث، في السابع للولادة الربع." },
+  { id: "c3_7", ch: 3, q: "تبدأ براعم الـ 20 سناً لبنية في الظهور خلال الشهر:", opts: ["الثاني", "الثالث", "الرابع", "السادس"], ans: 1, exp: "في الشهر الثالث تظهر براعم الأسنان اللبنية." },
+  { id: "c3_8", ch: 3, q: "تفتح عيني الجنين بدون إبصار في الشهر:", opts: ["الرابع", "الخامس", "السادس", "الثامن"], ans: 2, exp: "في السادس تفتح العينين لكن بدون إبصار." },
+  { id: "c3_9", ch: 3, q: "نسبة وفيات الأم والجنين في التسمم الحملي المتأخر هي:", opts: ["8% للأم و33% للجنين", "20% للأم و50% للجنين", "5% و10%", "15% و25%"], ans: 0, exp: "معلومة رقمية مشهورة: الأم 8% والجنين 33%." },
+  { id: "c3_10", ch: 3, q: "إصابة الأم بالحصبة الألمانية في أول 3-4 شهور قد تسبب:", opts: ["إعتام عدسة وصم وبكم وتخلف عقلي", "زيادة الطول", "سرعة النطق", "نضج مبكر"], ans: 0, exp: "أخطر أمراض الحمل في أول 3-4 شهور." },
+  { id: "c3_11", ch: 3, q: "يوجد عامل ريزوس (Rh) لدى حوالي:", opts: ["50% من الناس", "85% من الناس", "15% فقط", "99%"], ans: 1, exp: "موجود عند 85% والمشكلة لو الأم سالبة والأب موجب." },
+  { id: "c3_12", ch: 3, q: "تصل نسبة خطر عدم توافق عامل ريزوس بعد الطفل الأول إلى:", opts: ["1:10", "1:50", "1:200", "1:1000"], ans: 2, exp: "النسبة 1:200 بعد الطفل الأول." },
+  { id: "c3_13", ch: 3, q: "يكون عمر الأم خطراً في المرحلة الجنينية إذا كان:", opts: ["بين 25 و30", "أقل من 23 وأكثر من 39 سنة", "بين 20 و35", "30 سنة"], ans: 1, exp: "الأرقام المذكورة في الفصل الثالث: أقل من 23 وأكثر من 39." },
+  { id: "c3_14", ch: 3, q: "من صفات الجنين الميتوسي:", opts: ["وزن 35 جم فقط", "زيادة الوزن من 40 إلى 3000 جم", "تكوّن التروفوبلاست", "غياب الأعضاء"], ans: 1, exp: "الميتوسي هي مرحلة النمو السريع في الحجم والوزن." },
+  { id: "c3_15", ch: 3, q: "يبلغ وزن الجنين عند نهاية الشهر الثاني حوالي:", opts: ["35 - 40 جم", "500 جم", "1.5 كجم", "3 كجم"], ans: 0, exp: "نهاية الثاني 35-40 جم وطول 3 سم." },
+
+  // CH 4 (15)
+  { id: "c4_1", ch: 4, q: "يبلغ نبض الوليد عند الولادة حوالي:", opts: ["70-80 نبضة", "130-150 نبضة", "200 نبضة", "90 نبضة"], ans: 1, exp: "130-150 عند الولادة وينزل لـ 117 بعد أيام." },
+  { id: "c4_2", ch: 4, q: "يصل عدد ساعات نوم الرضيع يومياً إلى:", opts: ["6-8 ساعات", "10-12 ساعة", "15-20 ساعة", "22 ساعة"], ans: 2, exp: "15-20 ساعة يومياً مع يقظة كل ساعتين." },
+  { id: "c4_3", ch: 4, q: "تكتمل الأسنان اللبنية عند الرضيع في الشهر:", opts: ["السادس", "الثاني عشر", "الثلاثين", "الأول"], ans: 2, exp: "تبدأ الشهر 6 وتكتمل الشهر 30." },
+  { id: "c4_4", ch: 4, q: "معدل التنفس في الأسبوع الأول للوليد:", opts: ["15 مرة", "27 مرة", "35 مرة", "50 مرة"], ans: 2, exp: "35 في الأسبوع الأول وتنزل لـ 27 بعد عام." },
+  { id: "c4_5", ch: 4, q: "أكثر الحواس اكتمالاً عند الميلاد هي:", opts: ["السمع", "التذوق", "البصر", "اللمس"], ans: 1, exp: "التذوق أكثرها اكتمالاً، والشم أقواها، والسمع أقلها." },
+  { id: "c4_6", ch: 4, q: "أقل الحواس اكتمالاً عند الميلاد هي:", opts: ["التذوق", "الشم", "السمع", "الألم"], ans: 2, exp: "السمع أقل الحواس اكتمالاً." },
+  { id: "c4_7", ch: 4, q: "أقوى الحواس عند الميلاد هي:", opts: ["الشم", "السمع", "البصر", "اللمس"], ans: 0, exp: "الشم أقوى الحواس عند الولادة." },
+  { id: "c4_8", ch: 4, q: "أهم إنجاز حركي في مرحلة المهد والرضاعة هو:", opts: ["الكتابة", "المشي", "الرسم", "الجري السريع"], ans: 1, exp: "المشي أهم إنجاز حركي في هذه المرحلة." },
+  { id: "c4_9", ch: 4, q: "إزاحة الوسادة للوصول للعبة عند بياجيه تحدث في المرحلة الفرعية:", opts: ["الأولى", "الثالثة", "الرابعة (7-10 شهور)", "السادسة"], ans: 2, exp: "التآزر بين الإرجاعات الثانوية (7-10 شهور)." },
+  { id: "c4_10", ch: 4, q: "تصل الحصيلة اللغوية للرضيع عند عمر سنتين إلى:", opts: ["10 كلمات", "50 كلمة", "200 كلمة فأكثر", "2500 كلمة"], ans: 2, exp: "نهاية 18 شهر (12-20)، سنتين (200+ كلمة وجملة من كلمتين)." },
+  { id: "c4_11", ch: 4, q: "انفعالات الرضيع الأساسية عند واطسون هي:", opts: ["الحب والغضب والخوف", "الحسد والغيرة والقلق", "السعادة والفرح", "الفخر والخجل"], ans: 0, exp: "واطسون حدد 3 انفعالات: الحب، الغضب، الخوف." },
+  { id: "c4_12", ch: 4, q: "أنسب وقت لضبط الإخراج عند الطفل هو:", opts: ["الشهر 6", "الشهر 12", "الشهر 18", "سن 4 سنوات"], ans: 2, exp: "الشهر 18 أنسب وقت، والمتأخر أفضل من المبكر." },
+  { id: "c4_13", ch: 4, q: "يلتحم اليافوخ عند الرضيع في:", opts: ["الشهر السادس", "نهاية السنة الأولى", "نهاية السنة الثانية", "سن 5 سنوات"], ans: 2, exp: "يلتحم اليافوخ نهاية السنة الثانية." },
+  { id: "c4_14", ch: 4, q: "وصف «اللغة عملة ذات وجهين: تفكير وكلام» يعود للعالم:", opts: ["نادر قاسم (1989)", "حامد زهران", "واطسون", "بياجيه"], ans: 0, exp: "نادر قاسم (1989)." },
+  { id: "c4_15", ch: 4, q: "تبدأ عملية الفطام بشكل تدريجي من الشهر:", opts: ["الثاني", "السادس", "الثامن عشر", "الثلاثين"], ans: 1, exp: "تدريجياً من السادس ولا يتجاوز عامين." },
+
+  // CH 5 (15)
+  { id: "c5_1", ch: 5, q: "تسمى الطفولة المبكرة (2-6 سنوات) عند ماريا مونتسوري بـ:", opts: ["فترة الكمون", "الفترة الحساسة", "فترة الجمود", "فترة المراهقة"], ans: 1, exp: "ماريا مونتسوري سمتها الفترة الحساسة." },
+  { id: "c5_2", ch: 5, q: "يصل وزن مخ الطفل في الطفولة المبكرة إلى نسبة من مخ الراشد:", opts: ["50%", "70%", "90%", "100%"], ans: 2, exp: "90% من وزن مخ الراشد." },
+  { id: "c5_3", ch: 5, q: "معدل زيادة الطول السنوي في الطفولة المبكرة:", opts: ["1 سم", "4.5 سم", "10 سم", "15 سم"], ans: 1, exp: "الطول 4.5 سم/سنة والوزن 1 كجم/سنة." },
+  { id: "c5_4", ch: 5, q: "يكتمل عدد الأسنان المؤقتة في الطفولة المبكرة بواقع:", opts: ["12 سناً", "16 سناً", "20 سناً وضرساً", "32 سناً"], ans: 2, exp: "20 سن وضرس مؤقت." },
+  { id: "c5_5", ch: 5, q: "تبدأ مرحلة «الجملة الكاملة» (5 كلمات) عند حامد زهران في سن:", opts: ["سنة", "سنتين", "الرابعة", "الثامنة"], ans: 2, exp: "الرابعة = جملة كاملة من 5 كلمات." },
+  { id: "c5_6", ch: 5, q: "يدرك الطفل مفهوم «الماضي» في سن:", opts: ["السنتين", "الثلاث سنوات", "الأربع سنوات", "الست سنوات"], ans: 2, exp: "الحاضر (2)، الغد (3)، الماضي (4)." },
+  { id: "c5_7", ch: 5, q: "في الطفولة المبكرة يتسم البصر لدى الطفل بـ:", opts: ["قصر النظر", "طول النظر", "العمى", "الحول الدائم"], ans: 1, exp: "يتسم بطول النظر." },
+  { id: "c5_8", ch: 5, q: "انفعالياً في الطفولة المبكرة:", opts: ["البنات أكثر عدوانية", "البنات أكثر خوفاً والأولاد أكثر عدوانية", "لا توجد فروق", "الأولاد أكثر خوفاً"], ans: 1, exp: "البنات أكثر خوفاً والأولاد أكثر عدوانية." },
+  { id: "c5_9", ch: 5, q: "تُعرف المرحلة الجنسية في الطفولة المبكرة باسم:", opts: ["الفمية", "الشرجية", "القضيبية (Phallic)", "الكمون"], ans: 2, exp: "القضيبية (3-6 سنوات)." },
+  { id: "c5_10", ch: 5, q: "حالة عدم اتزان داخلي تدفع الفرد لسلوك يعيد التوازن هي تعريف:", opts: ["النضج", "الحاجة", "الانفعال", "اللعب"], ans: 1, exp: "تعريف الحاجة." },
+  { id: "c5_11", ch: 5, q: "في عمر 2-3 سنوات يكون الطفل اجتماعياً:", opts: ["متعاوناً جداً", "عنيداً", "منافساً", "منعزلاً تماماً"], ans: 1, exp: "2-3 عنيد، 4-5 متعاون، 6 مدرسة ومنافسة." },
+  { id: "c5_12", ch: 5, q: "من أنواع حب الاستطلاع عند الطفل:", opts: ["استكشاف غير لفظي وطرح أسئلة لفظي", "القراءة فقط", "النوم", "الغضب"], ans: 0, exp: "نوعين: غير لفظي (استكشاف) ولفظي (طرح أسئلة)." },
+  { id: "c5_13", ch: 5, q: "يميل الأولاد في الطفولة المبكرة لزيادة:", opts: ["الأنسجة الدهنية", "النسيج العضلي", "نسبة الماء فقط", "لا يوجد فرق"], ans: 1, exp: "الأولاد أكثر نسيج عضلي والبنات أكثر أنسجة دهنية." },
+  { id: "c5_14", ch: 5, q: "عدد ساعات النوم ليلاً في الطفولة المبكرة حوالي:", opts: ["5 ساعات", "10 ساعات", "18 ساعة", "20 ساعة"], ans: 1, exp: "حوالي 10 ساعات ليلاً." },
+  { id: "c5_15", ch: 5, q: "يعد الطفل من 1 إلى 20 في سن:", opts: ["الأولى", "الثانية", "الثالثة", "السادسة"], ans: 2, exp: "إدراك الأعداد (2)، العد 1-20 (3)، مفاهيم عددية (5)." },
+
+  // CH 6 (10)
+  { id: "c6_1", ch: 6, q: "تمتد مرحلة الطفولة الوسطى والمتأخرة من عمر:", opts: ["2 - 6 سنوات", "6 - 12 سنة", "12 - 15 سنة", "15 - 21 سنة"], ans: 1, exp: "من 6 سنين لحد 12 سنة (قبل البلوغ)." },
+  { id: "c6_2", ch: 6, q: "تصل الثروة اللغوية للطفل عند سن 6 سنوات إلى:", opts: ["200 كلمة", "500 كلمة", "2500 كلمة", "10000 كلمة"], ans: 2, exp: "2500 كلمة عند سن 6 سنوات." },
+  { id: "c6_3", ch: 6, q: "حرمان الطفل من النوم لمدة كم يوم قد يسبب هلاوس؟", opts: ["يوم واحد", "يومين", "4 أيام", "أسبوعين"], ans: 2, exp: "4 أيام حرمان تسبب هلاوس." },
+  { id: "c6_4", ch: 6, q: "من طرق العلاج السلوكي للتبول اللاإرادي:", opts: ["الإنذار البولي", "العقاب البدني", "السخرية", "التجاهل التام"], ans: 0, exp: "العلاج الطبي والنفسي والسلوكي مثل الإنذار البولي." },
+  { id: "c6_5", ch: 6, q: "من عناصر الطلاقة في النطق:", opts: ["الاسترسال والسرعة والجهد", "الطول والوزن", "الرسم", "اللعب"], ans: 0, exp: "استرسال / سرعة / جهد." },
+  { id: "c6_6", ch: 6, q: "يتميز معدل النمو الجسمي في الطفولة المتأخرة بأنه:", opts: ["أسرع من الجنينية", "أبطأ ومستمر ومتزن", "يتوقف تماماً", "ينحدر"], ans: 1, exp: "الطفولة المتأخرة والرشد أبطأ فترات النمو." },
+  { id: "c6_7", ch: 6, q: "توافق الطفولة الوسطى والمتأخرة عند فرويد مرحلة:", opts: ["الفمية", "الشرجية", "الكمون", "القضيبية"], ans: 2, exp: "الكمون (6-12 سنة) خمود جنسي واستقرار انفعالي." },
+  { id: "c6_8", ch: 6, q: "توافق الطفولة الوسطى والمتأخرة عند بياجيه مرحلة:", opts: ["الحس حركية", "ما قبل العمليات", "العمليات العيانية المحسوسة", "الانعكاسية"], ans: 2, exp: "العمليات العيانية المحسوسة (7-11 سنة)." },
+  { id: "c6_9", ch: 6, q: "من مشكلات النوم الشائعة لدى أطفال المرحلة:", opts: ["الأرق والكوابيس والمشي أثناء النوم", "ضعف البصر", "التأتأة", "القزامة"], ans: 0, exp: "أرق، كوابيس، مشي أثناء النوم." },
+  { id: "c6_10", ch: 6, q: "علاج مشكلة التبول اللاإرادي يجب أن يكون:", opts: ["طبي ونفسي وسلوكي معاً", "عقاباً بدنياً فقط", "تجاهلاً تاماً", "دوائياً فقط دون دعم"], ans: 0, exp: "التكامل بين الطبي والنفسي والسلوكي هو الأنجح." },
+
+  // CH 7 (12)
+  { id: "c7_1", ch: 7, q: "تمتد مرحلة المراهقة المبكرة من:", opts: ["6-12", "12-15", "15-18", "18-21"], ans: 1, exp: "مبكرة 12-15، وسطى 15-18، متأخرة 18-21." },
+  { id: "c7_2", ch: 7, q: "تمتد مرحلة المراهقة المتأخرة من:", opts: ["12-15", "15-18", "18-21", "21-30"], ans: 2, exp: "المتأخرة من 18 إلى 21 سنة." },
+  { id: "c7_3", ch: 7, q: "يُطلق على مجموعة الأصدقاء من 3 إلى 4 أفراد في المراهقة:", opts: ["الرفقة الحميمية", "الشلة", "الجمهرة", "العصابة"], ans: 1, exp: "الشلة تتكون من 3-4 أفراد." },
+  { id: "c7_4", ch: 7, q: "أهم ما تحققه جماعة الرفاق للمراهق هو:", opts: ["العزلة", "الاستقلال", "الخضوع", "الرسوب"], ans: 1, exp: "جماعة الرفاق تحقق للمراهق الاستقلال." },
+  { id: "c7_5", ch: 7, q: "من أهم متطلبات النمو الانفعالي والاجتماعي للمراهق:", opts: ["زيادة الضغوط", "تحقيق التوافق الشخصي والاجتماعي", "الانسحاب", "العنف"], ans: 1, exp: "تحقيق التوافق وتخفيف الضغوط الوالدية." },
+  { id: "c7_6", ch: 7, q: "من المظاهر الجسدية المميزة لبداية المراهقة:", opts: ["ثبات تام", "البلوغ والمظاهر الجنسية الثانوية", "سقوط الأسنان اللبنية", "المشي لأول مرة"], ans: 1, exp: "البلوغ والمظاهر الثانوية." },
+  { id: "c7_7", ch: 7, q: "اضطراب مزاجي يتسم بالحزن المستمر وفقدان المتعة يُعرف بـ:", opts: ["التوافق", "الاكتئاب", "النضج", "الاستقلال"], ans: 1, exp: "تعريف الاكتئاب." },
+  { id: "c7_8", ch: 7, q: "من أسباب الإصابة بالاكتئاب:", opts: ["أسباب بيولوجية ونفسية واجتماعية", "اللعب الرياضي", "النوم الكافي", "القراءة"], ans: 0, exp: "ثلاثية أسباب الاكتئاب: بيولوجية، نفسية، واجتماعية." },
+  { id: "c7_9", ch: 7, q: "أفضل خطة علاجية للاكتئاب تشمل:", opts: ["دوائي ونفسي (معرفي سلوكي) ودعم أسري", "عزلة تامة", "تجاهل", "عقاب"], ans: 0, exp: "الدمج بين الدوائي والنفسي والدعم الأسري." },
+  { id: "c7_10", ch: 7, q: "من أبرز نتائج إدمان الهاتف المحمول:", opts: ["تراجع التحصيل الدراسي والعلاقات", "زيادة التركيز", "تحسن النوم", "نشاط بدني"], ans: 0, exp: "يضر بالتحصيل والعلاقات الاجتماعية." },
+  { id: "c7_11", ch: 7, q: "القلق المفرط من الفقد في العلاقات نتيجة تربية غير مستقرة يُسمى:", opts: ["التوافق", "التعلق العاطفي غير الآمن", "الاستقلال", "النضج"], ans: 1, exp: "التعلق العاطفي غير الآمن." },
+  { id: "c7_12", ch: 7, q: "انسحاب الفرد من التفاعل مع الآخرين بسبب الخجل أو التنمر يُعرف بـ:", opts: ["العزلة الاجتماعية", "التوحد الصحي", "القيادة", "المبادرة"], ans: 0, exp: "العزلة الاجتماعية وعلاجها الدمج التدريجي." }
+];
+
+// True / False Bank (15)
+const TRUE_FALSE = [
+  { id: "tf_1", ch: 0, q: "(صح أم خطأ) النمو يسير من الخاص إلى العام.", opts: ["صواب", "خطأ"], ans: 1, exp: "خطأ — النمو يسير من العام إلى الخاص." },
+  { id: "tf_2", ch: 0, q: "(صح أم خطأ) الملاحظة العفوية للأمهات تُعد علمية وموضوعية.", opts: ["صواب", "خطأ"], ans: 1, exp: "خطأ — لأنها ذاتية وليست موضوعية." },
+  { id: "tf_3", ch: 0, q: "(صح أم خطأ) التذوق هو أكثر الحواس اكتمالاً عند الميلاد.", opts: ["صواب", "خطأ"], ans: 0, exp: "صواب — التذوق أكثرها اكتمالاً، والشم أقواها." },
+  { id: "tf_4", ch: 0, q: "(صح أم خطأ) السمع هو أقوى الحواس عند الميلاد.", opts: ["صواب", "خطأ"], ans: 1, exp: "خطأ — السمع أقل الحواس اكتمالاً، والشم هو أقواها." },
+  { id: "tf_5", ch: 0, q: "(صح أم خطأ) الغدة الصنوبرية تضمر قبل البلوغ عند سن 17 سنة.", opts: ["صواب", "خطأ"], ans: 0, exp: "صواب — الصنوبرية أعلى المخ وتضمر عند 17 سنة." },
+  { id: "tf_6", ch: 0, q: "(صح أم خطأ) نقص هرمون الثيروكسين بعد البلوغ يسبب مرض جريفز.", opts: ["صواب", "خطأ"], ans: 1, exp: "خطأ — النقص يسبب مكسيديما، أما الزيادة فتسبب جريفز." },
+  { id: "tf_7", ch: 0, q: "(صح أم خطأ) الوصف هو أبسط أهداف علم نفس النمو وأكثرها أساسية.", opts: ["صواب", "خطأ"], ans: 0, exp: "صواب — الوصف يجيب على (ماذا وكيف)." },
+  { id: "tf_8", ch: 0, q: "(صح أم خطأ) الدراسات الطولية أسرع وأقل تكلفة من المستعرضة.", opts: ["صواب", "خطأ"], ans: 1, exp: "خطأ — الطولية أطول زمناً وأكثر تكلفة." },
+  { id: "tf_9", ch: 0, q: "(صح أم خطأ) تدريب الطفل قبل وصوله للنضج المناسب يؤدي إلى الفشل والإحباط.", opts: ["صواب", "خطأ"], ans: 0, exp: "صواب — النضج شرط أساسي للتعلم الناجح." },
+  { id: "tf_10", ch: 0, q: "(صح أم خطأ) أخطر مراحل المرحلة الجنينية هي مرحلة الزيجوت.", opts: ["صواب", "خطأ"], ans: 1, exp: "خطأ — أخطر مرحلة هي الجنين الخلوي / الإمبريوني." },
+  { id: "tf_11", ch: 0, q: "(صح أم خطأ) يصل وزن مخ الطفل في الطفولة المبكرة إلى 90% من وزن الراشد.", opts: ["صواب", "خطأ"], ans: 0, exp: "صواب — نسبة مشهورة جداً في الامتحانات." },
+  { id: "tf_12", ch: 0, q: "(صح أم خطأ) الحرمان من النوم لمدة 4 أيام قد يسبب هلاوس.", opts: ["صواب", "خطأ"], ans: 0, exp: "صواب." },
+  { id: "tf_13", ch: 0, q: "(صح أم خطأ) تتكون «الشلة» في جماعة الرفاق من 3 إلى 4 أفراد.", opts: ["صواب", "خطأ"], ans: 0, exp: "صواب." },
+  { id: "tf_14", ch: 0, q: "(صح أم خطأ) الفطام المبكر والمفاجئ هو الأفضل لنفسية الرضيع.", opts: ["صواب", "خطأ"], ans: 1, exp: "خطأ — الفطام يجب أن يكون تدريجياً من الشهر السادس." },
+  { id: "tf_15", ch: 0, q: "(صح أم خطأ) يُقصد بالتثبيت (Fixation) الرجوع لمرحلة سابقة عند الضغط.", opts: ["صواب", "خطأ"], ans: 1, exp: "خطأ — الرجوع لمرحلة سابقة هو «النكوص»، أما التثبيت فهو التعلق بالمرحلة." }
+];
+
+// Previous Exam 2019/2020 (Objective Only)
+const PREV_2020 = [
+  { id: "p_1", ch: 0, q: "[امتحان 2020] الفترة ما قبل المدرسة تمتد من:", opts: ["0-2 سنة", "2-6 سنوات", "6-12 سنة", "12-15 سنة"], ans: 1, exp: "الطفولة المبكرة (ما قبل المدرسة) من 2 إلى 6 سنوات." },
+  { id: "p_2", ch: 0, q: "[امتحان 2020] الحصبة الألمانية أثناء الحمل تندرج تحت:", opts: ["المرض والحوادث", "الوسائط التربوية", "الملاحظة", "اللعب"], ans: 0, exp: "من عوامل المرض والحوادث المؤثرة في النمو." },
+  { id: "p_3", ch: 0, q: "[امتحان 2020] يحدث عدم توافق عامل ريزوس (Rh) عندما تكون:", opts: ["الأم موجبة والأب سالب", "الأم سالبة والأب موجب", "كلاهما سالب", "كلاهما موجب"], ans: 1, exp: "الخطر لو الأم سالبة والأب موجب بنسبة 1:200 بعد الطفل الأول." },
+  { id: "p_4", ch: 0, q: "[امتحان 2020] من عيوب الدراسات المستعرضة:", opts: ["طول الزمن", "نقص الدقة وأخطاء اختيار العينة", "سقوط العينة", "التكلفة الخيالية"], ans: 1, exp: "المستعرضة سريعة لكن أقل دقة." },
+  { id: "p_5", ch: 0, q: "[امتحان 2020] من متطلبات النمو الانفعالي للمراهق:", opts: ["تخفيف الضغوط الوالدية", "زيادة القيود", "منع الأقران", "العقاب المستمر"], ans: 0, exp: "تخفيف الضغوط الوالدية يساعده على الاستقلال والتوافق." },
+  { id: "p_6", ch: 0, q: "[امتحان 2020] التمركز حول الذات يميز مرحلة:", opts: ["الحس حركية", "ما قبل العمليات", "العمليات المجردة", "الكمون"], ans: 1, exp: "عند بياجيه في مرحلة ما قبل العمليات (2-7 سنوات)." },
+  { id: "p_7", ch: 0, q: "[امتحان 2020] يبلغ معدل نبض الوليد عند الولادة:", opts: ["70-80", "90-100", "130-150 نبضة", "180-200"], ans: 2, exp: "130-150 نبضة وينزل لـ 117 بعد أيام." },
+  { id: "p_8", ch: 0, q: "[امتحان 2020] أهم إنجاز حركي في مرحلة الرضاعة هو:", opts: ["الكتابة", "المشي", "القفز العالي", "السباحة"], ans: 1, exp: "المشي هو أهم إنجازات الرضاعة." },
+  { id: "p_9", ch: 0, q: "[امتحان 2020] ساعات نوم الرضيع اليومية تتراوح بين:", opts: ["6-8 ساعات", "8-10 ساعات", "15-20 ساعة", "23 ساعة"], ans: 2, exp: "من 15 إلى 20 ساعة يومياً." },
+  { id: "p_10", ch: 0, q: "[امتحان 2020] المصدر الأساسي لإشباع الطفل في الأسرة:", opts: ["الأم", "الإعلام", "الجيران", "الشارع"], ans: 0, exp: "الأم هي المصدر الأساسي للإشباع." },
+  { id: "p_11", ch: 0, q: "[امتحان 2020] العمر الأنسب للإنجاب هو:", opts: ["15-19 سنة", "20-35 سنة", "40-48 سنة", "فوق 45"], ans: 1, exp: "20-35 سنة." },
+  { id: "p_12", ch: 0, q: "[امتحان 2020] جماعة الرفاق تساعد المراهق على تحقيق:", opts: ["الاستقلال", "الاعتماد الكلي", "العزلة", "القلق"], ans: 0, exp: "تحقق الاستقلال والندية." },
+  { id: "p_13", ch: 0, q: "[امتحان 2020] (صح أم خطأ) النمو يسير من الخاص إلى العام:", opts: ["صواب", "خطأ"], ans: 1, exp: "خطأ — النمو يسير من العام إلى الخاص." },
+  { id: "p_14", ch: 0, q: "[امتحان 2020] (صح أم خطأ) الملاحظة العفوية للأمهات تُعد علمية تماماً:", opts: ["صواب", "خطأ"], ans: 1, exp: "خطأ — لأنها ذاتية وليست موضوعية." },
+  { id: "p_15", ch: 0, q: "[امتحان 2020] (صح أم خطأ) التذوق هو أكثر الحواس اكتمالاً عند الميلاد:", opts: ["صواب", "خطأ"], ans: 0, exp: "صواب — التذوق أكثرها اكتمالاً، والشم أقواها." }
+];
+
+const ALL_QUESTIONS_MAP = {};
+[...QUESTIONS, ...TRUE_FALSE, ...PREV_2020].forEach(q => { ALL_QUESTIONS_MAP[q.id] = q; });
+
+// =========================================================
+// STATE & LOCAL STORAGE
+// =========================================================
+const STORAGE_KEY = "ein_shams_dev_psych_v2";
+let state = {
+  studiedChapters: [],
+  totalAnswered: 0,
+  totalCorrect: 0,
+  mistakes: [],
+  masteredCards: [],
+  fontSize: 16
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if (saved) state = { ...state, ...saved };
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateStatsUI();
+}
+
+// =========================================================
+// NAVIGATION & UI
+// =========================================================
+let currentChapterId = 1;
+let quizTimerInterval = null;
+
+function toggleSidebar(open) {
+  document.getElementById("sidebar").classList.toggle("open", open);
+  document.getElementById("overlay").classList.toggle("open", open);
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+  document.getElementById("tab-" + tabName).classList.add("active");
+  document.querySelectorAll(".nav-btn[data-tab]").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tabName);
+  });
+  toggleSidebar(false);
+  if (tabName === "quizzes") {
+    document.getElementById("quizMenuView").style.display = "block";
+    document.getElementById("quizRunnerView").style.display = "none";
+    stopTimer();
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function changeFont(delta) {
+  state.fontSize = Math.min(22, Math.max(13, state.fontSize + delta));
+  document.documentElement.style.setProperty("--base-font", state.fontSize + "px");
+  saveState();
+}
+
+function updateStatsUI() {
+  const chCount = state.studiedChapters.length;
+  document.getElementById("statChapters").textContent = `${chCount} / 7`;
+  document.getElementById("barChapters").style.width = `${Math.round((chCount / 7) * 100)}%`;
+
+  document.getElementById("statCorrect").textContent = state.totalCorrect;
+  const acc = state.totalAnswered ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+  document.getElementById("statAccuracy").textContent = `${acc}%`;
+  document.getElementById("barAccuracy").style.width = `${acc}%`;
+
+  const mCount = state.mistakes.length;
+  document.getElementById("statMistakes").textContent = mCount;
+  document.getElementById("homeMistakeCount").textContent = mCount;
+  document.getElementById("quizMenuMistakes").textContent = mCount;
+  document.getElementById("sidebarMistakeBadge").textContent = `${mCount} خطأ`;
+
+  document.getElementById("fcMasteredCount").textContent = state.masteredCards.length;
+}
+
+// =========================================================
+// CHAPTERS
+// =========================================================
+function renderChapterPills() {
+  document.getElementById("chapterPills").innerHTML = CHAPTERS.map(ch => {
+    const isDone = state.studiedChapters.includes(ch.id);
+    return `<button class="pill-btn ${ch.id === currentChapterId ? 'active' : ''}" onclick="openChapter(${ch.id})">
+      ${isDone ? '✅ ' : ''}${ch.shortTitle}
+    </button>`;
+  }).join("");
+}
+
+function openChapter(id) {
+  currentChapterId = id;
+  switchTab("chapters");
+  renderChapterPills();
+  const ch = CHAPTERS.find(c => c.id === id);
+  const isDone = state.studiedChapters.includes(id);
+  document.getElementById("chapterContent").innerHTML = `
+    <div class="chapter-header-bar">
+      <h2>${ch.title}</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn ${isDone ? 'btn-success' : 'btn-outline'}" onclick="toggleChapterDone(${id})">
+          ${isDone ? '✅ تمّت المذاكرة' : '☐ علّم إنك ذاكرته'}
+        </button>
+        <button class="btn btn-primary" onclick="startChapterQuiz(${id})">اختبر نفسك في الفصل ده 🎯</button>
+      </div>
+    </div>
+    ${ch.html}
+  `;
+}
+
+function toggleChapterDone(id) {
+  if (state.studiedChapters.includes(id)) {
+    state.studiedChapters = state.studiedChapters.filter(x => x !== id);
+  } else {
+    state.studiedChapters.push(id);
+  }
+  saveState();
+  openChapter(id);
+}
+
+// =========================================================
+// CHEAT SHEET
+// =========================================================
+let fcList = FLASHCARDS.map((c, idx) => ({ ...c, idx }));
+let fcPos = 0;
+
+function switchCheatSub(sub) {
+  ["flash", "nums", "comp", "traps"].forEach(k => {
+    document.getElementById("cs-" + k).style.display = k === sub ? "block" : "none";
+    document.getElementById("cs-btn-" + k).classList.toggle("active", k === sub);
+  });
+}
+
+function filterFlashcards(val) {
+  fcList = FLASHCARDS.map((c, idx) => ({ ...c, idx }))
+    .filter(c => val === "all" || c.ch === Number(val));
+  fcPos = 0;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  if (!fcList.length) return;
+  const item = fcList[fcPos];
+  document.getElementById("flashcardEl").classList.remove("flipped");
+  document.getElementById("fcFrontCat").textContent = `الفصل ${item.ch}`;
+  document.getElementById("fcFrontText").textContent = item.q;
+  document.getElementById("fcBackText").textContent = item.a;
+  document.getElementById("fcIndex").textContent = fcPos + 1;
+  document.getElementById("fcTotal").textContent = fcList.length;
+}
+
+function flipFlashcard() { document.getElementById("flashcardEl").classList.toggle("flipped"); }
+function nextCard() { fcPos = (fcPos + 1) % fcList.length; renderFlashcard(); }
+function prevCard() { fcPos = (fcPos - 1 + fcList.length) % fcList.length; renderFlashcard(); }
+function markCard(mastered) {
+  const realIdx = fcList[fcPos].idx;
+  if (mastered && !state.masteredCards.includes(realIdx)) state.masteredCards.push(realIdx);
+  if (!mastered) state.masteredCards = state.masteredCards.filter(x => x !== realIdx);
+  saveState();
+  nextCard();
+}
+
+function renderNumbersBank() {
+  document.getElementById("numbersGrid").innerHTML = NUMBERS_BANK.map(n => `
+    <div class="num-card"><div class="num-val">${n.val}</div><div class="num-desc">${n.desc}</div></div>
+  `).join("");
+}
+
+// =========================================================
+// SEARCH
+// =========================================================
+function handleSearch(query) {
+  const q = query.trim();
+  const banner = document.getElementById("searchBanner");
+  const body = document.getElementById("searchResultsBody");
+  if (q.length < 2) { banner.style.display = "none"; return; }
+  const results = [];
+  CHAPTERS.forEach(ch => {
+    const plain = ch.html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const idx = plain.indexOf(q);
+    if (idx !== -1) {
+      const snippet = plain.slice(Math.max(0, idx - 50), idx + 110);
+      const highlighted = snippet.replaceAll(q, `<mark class="hl">${q}</mark>`);
+      results.push(`<div class="info-box" style="margin-bottom:8px;cursor:pointer;" onclick="openChapter(${ch.id});clearSearch();">
+        <h4>${ch.shortTitle}</h4><p>...${highlighted}...</p></div>`);
+    }
+  });
+  banner.style.display = "block";
+  body.innerHTML = results.length ? results.join("") : `<p style="color:var(--text-muted)">مفيش نتائج لكلمة "${q}" — جرب كلمة تانية.</p>`;
+}
+
+function clearSearch() {
+  document.getElementById("searchInput").value = "";
+  document.getElementById("searchBanner").style.display = "none";
+}
+
+// =========================================================
+// QUIZZES & EXAMS (Objective Only)
+// =========================================================
+let activeQuiz = { title: "", questions: [], mode: "instant", answers: {}, submitted: false, timeLeft: 0 };
+
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+function stopTimer() { if (quizTimerInterval) { clearInterval(quizTimerInterval); quizTimerInterval = null; } }
+
+function startChapterQuiz(chId) {
+  switchTab("quizzes");
+  const list = QUESTIONS.filter(q => q.ch === chId);
+  activeQuiz = { title: `اختبار الفصل ${chId} (${list.length} سؤال موضوعي)`, questions: list, mode: "instant", answers: {}, submitted: false, timeLeft: 0 };
+  renderQuizRunner();
+}
+
+function startExamMode(type, num) {
+  switchTab("quizzes");
+  if (type === "prev2020") {
+    activeQuiz = { title: "نموذج امتحان د. ميادة فاروق 2019/2020 (موضوعي)", questions: PREV_2020, mode: "instant", answers: {}, submitted: false, timeLeft: 0 };
+  } else if (type === "truefalse") {
+    activeQuiz = { title: "بنك أسئلة الصواب والخطأ (15 سؤال)", questions: TRUE_FALSE, mode: "instant", answers: {}, submitted: false, timeLeft: 0 };
+  } else {
+    const picked = shuffle([...QUESTIONS, ...TRUE_FALSE]).slice(0, 30);
+    activeQuiz = { title: `الامتحان الشامل رقم ${num || 1} (30 سؤال موضوعي)`, questions: picked, mode: "exam", answers: {}, submitted: false, timeLeft: 25 * 60 };
+  }
+  renderQuizRunner();
+}
+
+function startMistakesReview() {
+  switchTab("quizzes");
+  const list = state.mistakes.map(id => ALL_QUESTIONS_MAP[id]).filter(Boolean);
+  if (!list.length) {
+    document.getElementById("quizMenuView").style.display = "none";
+    const rv = document.getElementById("quizRunnerView");
+    rv.style.display = "block";
+    rv.innerHTML = `<div class="card" style="text-align:center;padding:40px;">
+      <h3 style="color:var(--green);margin-bottom:10px;">🎉 عاش يا بطل! مفيش ولا سؤال غلط مسجل عليك.</h3>
+      <button class="btn btn-primary" onclick="backToQuizMenu()">رجوع لقائمة الامتحانات</button>
+    </div>`;
+    return;
+  }
+  activeQuiz = { title: `مراجعة غلطاتي (${list.length} سؤال)`, questions: list, mode: "instant", answers: {}, submitted: false, timeLeft: 0 };
+  renderQuizRunner();
+}
+
+function backToQuizMenu() {
+  stopTimer();
+  document.getElementById("quizMenuView").style.display = "block";
+  document.getElementById("quizRunnerView").style.display = "none";
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60).toString().padStart(2, "0");
+  const s = (sec % 60).toString().padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function renderQuizRunner() {
+  stopTimer();
+  document.getElementById("quizMenuView").style.display = "none";
+  const rv = document.getElementById("quizRunnerView");
+  rv.style.display = "block";
+
+  const isExam = activeQuiz.mode === "exam";
+  rv.innerHTML = `
+    <div class="quiz-runner">
+      <div class="quiz-topbar">
+        <div>
+          <h3 style="font-weight:900;color:#fff;">${activeQuiz.title}</h3>
+          <span style="font-size:0.85rem;color:var(--text-muted)">${isExam ? 'اختر الإجابات واضغط تسليم الامتحان في الأسفل' : 'تصحيح فوري + شرح بالعامية المصرية تحت كل سؤال'}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          ${isExam ? `<span class="timer-pill" id="timerDisplay">⏱ ${formatTime(activeQuiz.timeLeft)}</span>` : ''}
+          <button class="btn btn-outline" onclick="backToQuizMenu()">← رجوع</button>
+        </div>
+      </div>
+      <div id="quizResultBanner"></div>
+      <div id="questionsContainer"></div>
+      ${isExam && !activeQuiz.submitted ? `<div style="text-align:center;margin-top:20px;">
+        <button class="btn btn-primary" style="padding:13px 34px;" onclick="submitExam()">✅ تسليم الامتحان وعرض النتيجة</button>
+      </div>` : ''}
+    </div>
+  `;
+
+  renderQuestionsList();
+
+  if (isExam && !activeQuiz.submitted) {
+    quizTimerInterval = setInterval(() => {
+      activeQuiz.timeLeft--;
+      const td = document.getElementById("timerDisplay");
+      if (td) td.textContent = `⏱ ${formatTime(activeQuiz.timeLeft)}`;
+      if (activeQuiz.timeLeft <= 0) submitExam();
+    }, 1000);
+  }
+}
+
+function renderQuestionsList() {
+  const container = document.getElementById("questionsContainer");
+  const isExam = activeQuiz.mode === "exam";
+  container.innerHTML = activeQuiz.questions.map((q, qi) => {
+    const userAns = activeQuiz.answers[q.id];
+    const showFeedback = (!isExam && userAns !== undefined) || (isExam && activeQuiz.submitted);
+    return `
+      <div class="question-box">
+        <div class="q-title">${qi + 1}) ${q.q}</div>
+        <div class="options-list">
+          ${q.opts.map((opt, oi) => {
+            let cls = "opt-btn";
+            if (showFeedback) {
+              if (oi === q.ans) cls += " correct";
+              else if (oi === userAns && userAns !== q.ans) cls += " wrong";
+            } else if (oi === userAns) {
+              cls += " selected";
+            }
+            const disabled = showFeedback ? "disabled" : "";
+            return `<button class="${cls}" ${disabled} onclick="selectAnswer('${q.id}', ${oi})">${opt}</button>`;
+          }).join("")}
+        </div>
+        ${showFeedback ? `<div class="explanation-box">💡 <strong>الخلاصة:</strong> ${q.exp}</div>` : ''}
+      </div>
+    `;
+  }).join("");
+}
+
+function selectAnswer(qId, optIdx) {
+  const q = activeQuiz.questions.find(x => x.id === qId);
+  if (!q) return;
+  activeQuiz.answers[qId] = optIdx;
+  if (activeQuiz.mode === "instant") {
+    state.totalAnswered++;
+    if (optIdx === q.ans) {
+      state.totalCorrect++;
+      state.mistakes = state.mistakes.filter(id => id !== qId);
+    } else {
+      if (!state.mistakes.includes(qId)) state.mistakes.push(qId);
+    }
+    saveState();
+  }
+  renderQuestionsList();
+}
+
+function submitExam() {
+  stopTimer();
+  activeQuiz.submitted = true;
+  let correct = 0;
+  activeQuiz.questions.forEach(q => {
+    const userAns = activeQuiz.answers[q.id];
+    state.totalAnswered++;
+    if (userAns === q.ans) {
+      correct++;
+      state.totalCorrect++;
+      state.mistakes = state.mistakes.filter(id => id !== q.id);
+    } else {
+      if (!state.mistakes.includes(qId = q.id)) state.mistakes.push(q.id);
+    }
+  });
+  saveState();
+
+  const total = activeQuiz.questions.length;
+  const pct = Math.round((correct / total) * 100);
+  const grade = pct >= 85 ? "امتياز 🌟" : pct >= 75 ? "جيد جداً 💪" : pct >= 65 ? "جيد 👍" : "محتاج مراجعة بسيطة 📚";
+  document.getElementById("quizResultBanner").innerHTML = `
+    <div class="callout ${pct >= 65 ? 'green' : 'amber'}" style="text-align:center;font-size:1.05rem;margin-bottom:18px;">
+      <strong>نتيجتك: ${correct} من ${total} (${pct}%) — التقدير: ${grade}</strong><br/>
+      كل الأسئلة اللي غلطت فيها اتحفظت تلقائياً في «مراجعة غلطاتي».
+    </div>
+  `;
+  renderQuestionsList();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// =========================================================
+// INIT
+// =========================================================
+window.onload = function() {
+  document.documentElement.style.setProperty("--base-font", state.fontSize + "px");
+  updateStatsUI();
+  openChapter(1);
+  switchTab("home");
+  renderFlashcard();
+  renderNumbersBank();
+};
+</script>
+</body>
+</html>
